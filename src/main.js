@@ -347,14 +347,33 @@ function initOrbitalRadar() {
         }
       }, nodeDelay);
     });
+  }
 
-    // Connect and highlight first active node on HUD dock
-    if (sortedNodes.length > 0) {
-      tl.add(() => {
-        const activeNode = sortedNodes.find(n => n.classList.contains('active')) || sortedNodes[0];
-        updateDockWithNode(activeNode);
-      }, '+=0.05');
+  function resetDockToIdle() {
+    nodes.forEach(n => n.classList.remove('active'));
+    laserBeams.forEach(b => {
+      b.classList.remove('active-beam');
+      b.classList.remove('highlighted');
+    });
+
+    if (holoTitle) holoTitle.textContent = 'RADAR TELEMETRY';
+    if (dockRoleBadge) dockRoleBadge.textContent = 'HOVER TO INSPECT';
+    if (dockProficiencyFill) {
+      gsap.to(dockProficiencyFill, { width: '0%', duration: 0.25, ease: 'power2.out' });
     }
+    if (dockProficiencyPct) dockProficiencyPct.textContent = '--%';
+    if (holoDetail) holoDetail.textContent = 'Hover or select any node in the orbital constellation to inspect proficiency rating, domain mastery, and verified project integrations.';
+    if (dockIconWrap) {
+      dockIconWrap.innerHTML = '<i data-lucide="crosshair" class="text-orange"></i>';
+      initIcons();
+    }
+    if (dockChipList) {
+      dockChipList.innerHTML = '<span class="tech-chip">23 Skills</span><span class="tech-chip">4 Quadrants</span><span class="tech-chip">Interactive HUD</span>';
+    }
+    if (dockArchiveBtn) {
+      dockArchiveBtn.setAttribute('data-skill-query', '');
+    }
+    syncRadarGeometry();
   }
 
   function updateDockWithNode(node) {
