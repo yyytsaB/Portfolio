@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SOFTWARE ENGINEER & FULL STACK DEVELOPER - MAIN APPLICATION JAVASCRIPT
-   Features: Faded Portrait & Emerging Typography Hero, Lenis Smooth Scroll, GSAP ScrollTrigger,
-   Parallax, Custom Cursor, Multi-Image Periodic Slider, Filterable Archive,
-   Spatial Radar Skills, Certifications Matrix, Web Audio FX Synthesizer
+   SEBASTIAN MIGUEL BUENO - PORTFOLIO APPLICATION JAVASCRIPT
+   Features: Hero Section, Lenis Smooth Scroll, GSAP Motion System,
+   Interactive Monolith Project Cards, Filterable Project Archive,
+   Spatial Radar Arsenal, Certifications Preview, Web Audio Synthesizer
    ========================================================================== */
 
 import Lenis from 'lenis';
@@ -1185,8 +1185,8 @@ function initContactForm() {
 
   // Copy Email Address
   copyEmailBtn?.addEventListener('click', () => {
-    navigator.clipboard.writeText('hello@developer.dev');
-    showToast('COPIED HELLO@DEVELOPER.DEV TO CLIPBOARD');
+    navigator.clipboard.writeText('bstybueno24@gmail.com');
+    showToast('COPIED BSTYBUENO24@GMAIL.COM TO CLIPBOARD');
     soundFx.playClick();
   });
 
@@ -1204,7 +1204,7 @@ function initContactForm() {
     const logs = [
       `> Processing message from ${name} (${email})...`,
       `> Encrypting message contents...`,
-      `> Transmitting message to HELLO@DEVELOPER.DEV...`,
+      `> Transmitting message to BSTYBUENO24@GMAIL.COM...`,
       `> Message delivered successfully!`
     ];
 
