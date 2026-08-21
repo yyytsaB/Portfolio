@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sebastian Bueno — Front-End Developer &amp; Aspiring Data Scientist</title>
+  <meta name="description"
+    content="Portfolio of Sebastian Miguel Bueno — front-end developer and CS student at Batangas State University building fast, intentional interfaces: desktop apps, e-commerce storefronts and AI-powered web tools.">
+  <meta property="og:title" content="Sebastian Bueno — Portfolio">
+  <meta property="og:description"
+    content="Fast, intentional interfaces — desktop apps, storefronts and AI-powered web tools.">
+  <meta name="author" content="Sebastian Bueno">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+  <!-- Custom Cyber Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Global Interactive Dither Canvas Background -->
+  <canvas id="globalDitherCanvas" class="global-dither-canvas"></canvas>
+
+  <!-- Ambient Micro Particles -->
+  <div class="ambient-particles" id="ambientParticles"></div>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-palette-backdrop" id="cmdPalette">
+    <div class="cmd-palette-modal">
+      <div class="cmd-header">
+        <i data-lucide="terminal" class="cmd-icon"></i>
+        <input type="text" id="cmdInput"
+          placeholder="Type a section name... (e.g. 'projects', 'contact', 'skills', 'resume')" autofocus>
+        <span class="cmd-badge">ESC to exit</span>
+      </div>
+      <div class="cmd-list" id="cmdList">
+        <div class="cmd-item" data-action="nav" data-target="#hero">
+          <i data-lucide="home"></i> <span>Home</span> <kbd>Top</kbd>
+        </div>
+        <div class="cmd-item" data-action="nav" data-target="#projects">
+          <i data-lucide="layers"></i> <span>Projects</span> <kbd>Projects</kbd>
+        </div>
+        <div class="cmd-item" data-action="nav" data-target="#projects" data-mode="archive">
+          <i data-lucide="folder-git-2"></i> <span>Project Archive</span> <kbd>Archive</kbd>
+        </div>
+        <div class="cmd-item" data-action="nav" data-target="#arsenal">
+          <i data-lucide="cpu"></i> <span>Skills</span> <kbd>Skills</kbd>
+        </div>
+        <div class="cmd-item" data-action="nav" data-target="#credentials">
+          <i data-lucide="award"></i> <span>Certifications</span> <kbd>Certs</kbd>
+        </div>
+        <div class="cmd-item" data-action="nav" data-target="#contact">
+          <i data-lucide="send"></i> <span>Contact</span> <kbd>Contact</kbd>
+        </div>
+        <div class="cmd-item" data-action="audio">
+          <i data-lucide="volume-2"></i> <span>Toggle Sound</span> <kbd>Audio</kbd>
+        </div>
+        <div class="cmd-item" data-action="cv">
+          <i data-lucide="file-text"></i> <span>Download Resume (PDF)</span> <kbd>Resume</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV Preview Modal -->
+  <div class="modal-backdrop" id="cvModal">
+    <div class="modal-card glass-panel cv-modal-card">
+      <button class="modal-close" id="cvModalClose" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="cv-preview-container">
+        <div class="cv-header">
+          <div class="cv-title-group">
+            <h3>CURRICULUM VITAE</h3>
+            <p>SEBASTIAN MIGUEL BUENO — FRONT-END DEV &amp; ASPIRING DATA SCIENTIST</p>
+          </div>
+          <a href="/assets/resume.pdf" class="btn btn-orange btn-sm" id="downloadCvAction"
+            download="Sebastian-Bueno-Resume.pdf">
+            <i data-lucide="download"></i> SAVE PDF
+          </a>
+        </div>
+        <div class="cv-body-terminal">
+          <pre>
+====================================================================
+SEBASTIAN MIGUEL BUENO
+FRONT-END DEVELOPER &amp; ASPIRING DATA SCIENTIST
+BUILDING FAST, INTENTIONAL INTERFACES &amp; AI-POWERED WEB TOOLS
+====================================================================
+
+[CONTACT]
+Email: bstybueno24@gmail.com
+Github: github.com/yyytsaB
+LinkedIn: linkedin.com/in/sebastianbueno
+Location: Calamba City, Laguna, Philippines
+
+[EDUCATION]
+Batangas State University (BatStateU)
+B.S. Computer Science — 3rd Year (2023 - Present)
+Progress: 3 / 4 Years
+
+[TECHNICAL SKILLS]
+Languages     : TypeScript, JavaScript, C#, Python, HTML5, CSS3, SQL
+Frameworks    : Next.js, React, WinForms (.NET 8), Prisma, TailwindCSS, GSAP
+AI &amp; APIs     : Google Gemini AI, Gmail API, AniList API, OAuth2, REST
+Tools &amp; DB    : Git, GitHub, VS Code, localStorage, PostgreSQL
+
+[FEATURED BUILDS]
+• KORY — Academic AI Gmail Inbox Assistant (.NET 8, WinForms, Gmail API, Gemini)
+• Pinoy Craft &amp; Collection — Handwoven Goods Storefront (HTML, CSS, JS, localStorage)
+• MangaMatch — AI Manga Discovery &amp; Reading Library (Next.js, TypeScript, Prisma)
+
+[CERTIFICATIONS]
+• ASEAN Data Science Explorers Enablement Session – SAP Analytics Cloud &amp; SAP Build Apps (ID: ADSE-2026-SAP)
+====================================================================
+          </pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Credential Viewer Modal -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="modal-card glass-panel cert-modal-card">
+      <button class="modal-close" id="certModalClose" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="cert-modal-container">
+        <div class="cert-modal-header">
+          <div class="cert-modal-title-group">
+            <div class="cert-modal-meta-row">
+              <span class="cert-issuer-badge" id="certModalIssuer">
+                <i data-lucide="award" class="cert-icon text-orange"></i>
+                <span id="certModalIssuerText">SAP &amp; ASEAN FOUNDATION</span>
+              </span>
+              <span class="cert-status-badge"><i data-lucide="check-circle-2"></i> VERIFIED</span>
+            </div>
+            <h3 id="certModalTitle">ASEAN Data Science Explorers Enablement Session</h3>
+            <div class="cert-modal-id-row">
+              <span class="meta-badge" id="certModalId">ID: ADSE-2026-SAP</span>
+              <span class="meta-badge cert-hash-badge" id="certModalHash">HASH: 0x5341502d41445345</span>
+            </div>
+          </div>
+          <div class="cert-modal-actions">
+            <a href="/assets/cert-asean-sap-2026.pdf" target="_blank" class="btn btn-orange btn-sm"
+              id="certModalDownload" download="Sebastian_Bueno_SAP_Certificate.pdf">
+              <i data-lucide="download"></i> SAVE PDF
+            </a>
+          </div>
+        </div>
+        <div class="cert-modal-body">
+          <div class="cert-image-frame">
+            <img src="/assets/cert-asean-sap-2026.png" alt="Certificate Preview" id="certModalImg"
+              class="cert-modal-preview-img" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main Sticky Navigation Bar: Minimalist Systems Architect Floating Deck -->
+  <header class="navbar" id="navbar">
+    <!-- Subtle Scroll Progress Laser Line -->
+    <div class="nav-scroll-laser" id="navScrollLaser" aria-hidden="true"></div>
+
+    <div class="nav-container">
+      <!-- Left: Clean Brand Identity -->
+      <a href="#hero" class="nav-brand magnetic-target" id="navBrand" aria-label="Sebastian Bueno Home">
+        <span class="brand-badge">SEB</span>
+        <span class="brand-title">BUENO<span class="dot-orange">.</span></span>
+      </a>
+
+      <!-- Center: Clean Gliding Navigation Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <div class="nav-glider" id="navGlider" aria-hidden="true"></div>
+        <a href="#hero" class="nav-link active" data-section="hero">ABOUT</a>
+        <a href="#projects" class="nav-link" data-section="projects">PROJECTS</a>
+        <a href="#projects" class="nav-link" data-section="projects" data-switch-mode="archive"
+          id="navArchiveLink">ARCHIVE</a>
+        <a href="#arsenal" class="nav-link" data-section="arsenal">SKILLS</a>
+        <a href="#credentials" class="nav-link" data-section="credentials">CERTS</a>
+      </nav>
+
+      <!-- Right: Simplified Actions Deck -->
+      <div class="nav-actions">
+        <!-- Audio Toggle Button -->
+        <button class="nav-icon-btn sound-toggle" id="soundToggle" title="Toggle Sound FX" aria-label="Toggle Sound FX">
+          <i data-lucide="volume-2" id="soundIcon"></i>
+        </button>
+
+        <!-- Contact CTA -->
+        <a href="#contact" class="btn btn-orange btn-sm nav-cta magnetic-target">
+          CONTACT
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <span class="burger-bar bar-top"></span>
+          <span class="burger-bar bar-mid"></span>
+          <span class="burger-bar bar-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-hud" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-panel glass-panel">
+      <div class="mobile-drawer-header">
+        <div class="drawer-brand-deck">
+          <span class="brand-badge">SE</span>
+          <span class="brand-title">NAVIGATION</span>
+        </div>
+        <button class="mobile-drawer-close" id="mobileCloseBtn" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="drawer-nav-list">
+        <a href="#hero" class="drawer-nav-item active" data-section="hero">
+          <span class="d-item-title">ABOUT</span>
+          <i data-lucide="arrow-right" class="d-item-arrow"></i>
+        </a>
+        <a href="#projects" class="drawer-nav-item" data-section="projects">
+          <span class="d-item-title">PROJECTS</span>
+          <i data-lucide="arrow-right" class="d-item-arrow"></i>
+        </a>
+        <a href="#projects" class="drawer-nav-item" data-section="projects" data-switch-mode="archive"
+          id="drawerArchiveLink">
+          <span class="d-item-title">ARCHIVE</span>
+          <i data-lucide="arrow-right" class="d-item-arrow"></i>
+        </a>
+        <a href="#arsenal" class="drawer-nav-item" data-section="arsenal">
+          <span class="d-item-title">SKILLS</span>
+          <i data-lucide="arrow-right" class="d-item-arrow"></i>
+        </a>
+        <a href="#credentials" class="drawer-nav-item" data-section="credentials">
+          <span class="d-item-title">CERTIFICATIONS</span>
+          <i data-lucide="arrow-right" class="d-item-arrow"></i>
+        </a>
+        <a href="#contact" class="drawer-nav-item drawer-item-cta" data-section="contact">
+          <span class="d-item-title text-orange">CONTACT ME</span>
+          <i data-lucide="send" class="d-item-arrow text-orange"></i>
+        </a>
+      </nav>
+
+      <div class="drawer-quick-controls">
+        <button class="drawer-btn-action" id="drawerSoundToggle">
+          <i data-lucide="volume-2" id="drawerSoundIcon"></i>
+          <span>AUDIO FX: ON</span>
+        </button>
+        <button class="drawer-btn-action" id="drawerCmdToggle">
+          <i data-lucide="command"></i>
+          <span>COMMAND MENU (⌘K)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main id="mainContent">
+
+    <!-- HERO: FADED PORTRAIT ON LEFT WITH HEADLINE EMERGING FROM THE IMAGE -->
+    <section class="hero-emerging-section" id="hero">
+      <div class="hero-emerging-container">
+
+        <!-- Left Portrait with Clean Alpha Fade -->
+        <div class="portrait-emerging-wrapper" id="heroPortraitWrapper">
+          <div class="portrait-image-card" id="portraitCard">
+            <div class="portrait-ambient-glow" id="portraitGlow"></div>
+            <img src="/assets/portrait.png" alt="Sebastian Miguel Bueno Portrait" class="portrait-fade-img"
+              id="heroPortrait">
+          </div>
+        </div>
+
+        <!-- Main Header Emerging From Image -->
+        <div class="text-emerging-wrapper">
+          <h1 class="emerging-headline">
+            <div class="hero-line-mask"><span class="hero-line hero-line-1">SEBASTIAN</span></div>
+            <div class="hero-line-mask"><span class="hero-line hero-line-2 text-orange shimmer-text">MIGUEL</span></div>
+            <div class="hero-line-mask"><span class="hero-line hero-line-3">BUENO<span
+                  class="dot-orange">.</span></span></div>
+          </h1>
+
+          <p class="hero-tagline-text">
+            I design and build fast, intentional interfaces — from desktop apps and e-commerce storefronts to AI-powered
+            web tools.
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="hero-action-deck">
+            <a href="#projects" class="btn btn-orange btn-md glow-btn magnetic-target">
+              VIEW WORK <i data-lucide="arrow-down-right"></i>
+            </a>
+            <a href="/assets/resume.pdf" download="Sebastian-Bueno-Resume.pdf"
+              class="btn btn-outline btn-md magnetic-target">
+              DOWNLOAD CV <i data-lucide="download"></i>
+            </a>
+          </div>
+
+          <!-- Social Media Handles -->
+          <div class="hero-social-handles">
+            <a href="https://github.com/yyytsaB" target="_blank" rel="noopener"
+              class="social-handle-btn magnetic-target" data-tooltip="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                </path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/sebastianbueno" target="_blank" rel="noopener"
+              class="social-handle-btn magnetic-target" data-tooltip="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="mailto:bstybueno24@gmail.com" class="social-handle-btn magnetic-target" data-tooltip="Email"
+              aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-handle-btn magnetic-target"
+              data-tooltip="Facebook" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-handle-btn magnetic-target"
+              data-tooltip="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-handle-btn magnetic-target"
+              data-tooltip="TikTok" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT ME: ASYMMETRICAL STEPPED CIRCUIT CONDUIT -->
+    <section class="section-padding about-section" id="about">
+
+      <!-- Background Screen-Bleed Watermarks & Dual Partial-Bleed Typography -->
+      <div class="section-backdrop-decor" aria-hidden="true">
+        <!-- Left Partial Bleed Typography Track -->
+        <div class="partial-bleed-sidebar left-bleed">
+          <span class="bleed-watermark-title">FOUNDATIONS</span>
+          <span class="bleed-watermark-meta">// SEC.01.ORIGIN // CS.DISCIPLINES // 0x00..0xFF</span>
+        </div>
+
+        <!-- Right Partial Bleed Typography Track -->
+        <div class="partial-bleed-sidebar right-bleed">
+          <span class="bleed-watermark-title">ARCHITECTURE</span>
+          <span class="bleed-watermark-meta">// SEC.03.SCALE // CLOUD.INFRA // HIGH.THROUGHPUT</span>
+        </div>
+
+        <!-- Horizontal Boundary Datum Stamp Tracks -->
+        <div class="partial-bleed-horizontal top-track">
+          <span class="h-bleed-stamp">[ LAT 14.21°N // LNG 121.16°E // CALAMBA, LAGUNA ]</span>
+          <span class="h-bleed-stamp">[ BATSTATEU // 3RD YR BS COMPUTER SCIENCE ]</span>
+        </div>
+
+        <div class="partial-bleed-horizontal bottom-track">
+          <span class="h-bleed-stamp">[ FRONT-END // C# .NET 8 // GEMINI AI // NEXT.JS ]</span>
+          <span class="h-bleed-stamp">[ STATUS: EXPLORING DATA SCIENCE ]</span>
+        </div>
+
+        <div class="backdrop-watermark-text">ABOUT</div>
+        <span class="backdrop-grid-crosshair tl">+</span>
+        <span class="backdrop-grid-crosshair tr">+</span>
+        <span class="backdrop-grid-crosshair bl">+</span>
+        <span class="backdrop-grid-crosshair br">+</span>
+      </div>
+
+      <div class="section-container">
+
+        <!-- Bespoke Architectural Blueprint Section Header -->
+        <div class="about-schematic-header reveal-item">
+          <h2 class="bespoke-section-title">ABOUT SEBASTIAN<span class="dot-orange">.</span></h2>
+          <p class="bespoke-section-subtitle">
+            A schematic chronology of where I study, what I build today, and the AI-powered interfaces &amp; data
+            science systems I'm exploring.
+          </p>
+        </div>
+
+        <!-- Stepped Circuit Conduit Stage -->
+        <div class="circuit-conduit-stage" id="circuitConduitStage">
+
+          <!-- Staggered Circuit Flow Stack -->
+          <div class="conduit-flow-stack">
+
+            <!-- STEP 01: Where I Study (Left-Anchored Slab) -->
+            <div class="conduit-step-row align-left">
+              <article class="conduit-node-card active-circuit-node" data-node="01">
+                <div class="node-corner-mark mark-tl">+</div>
+                <div class="node-corner-mark mark-tr">+</div>
+                <div class="node-corner-mark mark-bl">+</div>
+                <div class="node-corner-mark mark-br">+</div>
+
+                <div class="conduit-node-header">
+                  <div class="node-meta-id">
+                    <span class="conduit-index text-orange">01</span>
+                    <span class="conduit-tag"><i data-lucide="graduation-cap" class="text-orange"></i> WHERE I
+                      STUDY</span>
+                  </div>
+                  <div class="circuit-junction-via">
+                    <span class="via-pulse-ring"></span>
+                    <span class="via-dot"></span>
+                  </div>
+                </div>
+
+                <h3 class="conduit-title">Batangas State University (BatStateU)</h3>
+                <p class="conduit-narrative">
+                  3rd Year BS Computer Science student in Calamba, Laguna. Strong foundations in discrete mathematics,
+                  object-oriented programming, data structures, algorithms, and systems analysis.
+                </p>
+
+                <div class="conduit-chips-row">
+                  <span class="blueprint-chip">BatStateU</span>
+                  <span class="blueprint-chip">BS Computer Science</span>
+                  <span class="blueprint-chip">3rd Year (3 / 4)</span>
+                  <span class="blueprint-chip">Data Structures</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Inter-Node Circuit Trace 1 -> 2 (Left to Right PCB Curve) -->
+            <div class="circuit-inter-trace trace-left-to-right" id="conduitTrace1" aria-hidden="true">
+              <svg class="pcb-trace-svg" viewBox="0 0 800 60" fill="none" preserveAspectRatio="none">
+                <path d="M 240,0 L 240,30 L 560,30 L 560,60" class="pcb-line-glow" pathLength="100" />
+                <path d="M 240,0 L 240,30 L 560,30 L 560,60" class="pcb-line-core" pathLength="100" />
+                <path d="M 240,0 L 240,30 L 560,30 L 560,60" class="pcb-line-pulse pulse-down" pathLength="100" />
+              </svg>
+            </div>
+
+            <!-- STEP 02: What I Do (Right-Anchored Slab) -->
+            <div class="conduit-step-row align-right">
+              <article class="conduit-node-card" data-node="02">
+                <div class="node-corner-mark mark-tl">+</div>
+                <div class="node-corner-mark mark-tr">+</div>
+                <div class="node-corner-mark mark-bl">+</div>
+                <div class="node-corner-mark mark-br">+</div>
+
+                <div class="conduit-node-header">
+                  <div class="node-meta-id">
+                    <span class="conduit-index text-orange">02</span>
+                    <span class="conduit-tag"><i data-lucide="code-2" class="text-orange"></i> WHAT I BUILD</span>
+                  </div>
+                  <div class="circuit-junction-via">
+                    <span class="via-pulse-ring"></span>
+                    <span class="via-dot"></span>
+                  </div>
+                </div>
+
+                <h3 class="conduit-title">Front-End &amp; Application Engineering</h3>
+                <p class="conduit-narrative">
+                  I design and build fast, intentional interfaces across web and desktop — from heritage e-commerce
+                  storefronts with persistent carts to C# WinForms desktop utilities and AI-assisted workflows.
+                </p>
+
+                <div class="conduit-chips-row">
+                  <span class="blueprint-chip">Next.js &amp; React</span>
+                  <span class="blueprint-chip">C# · .NET 8 / WinForms</span>
+                  <span class="blueprint-chip">JavaScript &amp; TypeScript</span>
+                  <span class="blueprint-chip">UI/UX Design</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Inter-Node Circuit Trace 2 -> 3 (Extended Downward PCB Curve) -->
+            <div class="circuit-inter-trace trace-right-to-center trace-extended" id="conduitTrace2" aria-hidden="true">
+              <svg class="pcb-trace-svg" viewBox="0 0 800 100" fill="none" preserveAspectRatio="none">
+                <path d="M 560,0 L 560,50 L 400,50 L 400,100" class="pcb-line-glow" pathLength="100" />
+                <path d="M 560,0 L 560,50 L 400,50 L 400,100" class="pcb-line-core" pathLength="100" />
+                <path d="M 560,0 L 560,50 L 400,50 L 400,100" class="pcb-line-pulse pulse-down" pathLength="100" />
+              </svg>
+            </div>
+
+            <!-- STEP 03: What I Want to Do (Center-Anchored Horizon Slab) -->
+            <div class="conduit-step-row align-center">
+              <article class="conduit-node-card node-horizon" data-node="03">
+                <div class="node-corner-mark mark-tl">+</div>
+                <div class="node-corner-mark mark-tr">+</div>
+                <div class="node-corner-mark mark-bl">+</div>
+                <div class="node-corner-mark mark-br">+</div>
+
+                <div class="conduit-node-header">
+                  <div class="node-meta-id">
+                    <span class="conduit-index text-orange">03</span>
+                    <span class="conduit-tag"><i data-lucide="cpu" class="text-orange"></i> WHAT I'M EXPLORING</span>
+                  </div>
+                  <div class="circuit-junction-via">
+                    <span class="via-pulse-ring"></span>
+                    <span class="via-dot"></span>
+                  </div>
+                </div>
+
+                <h3 class="conduit-title">Data Science &amp; AI-Assisted Systems</h3>
+                <p class="conduit-narrative">
+                  Aspiring Data Scientist exploring predictive modeling, data visualization, and AI integrations (Gemini
+                  AI, SAP Analytics Cloud, and machine learning pipelines) to transform data into responsive tools.
+                </p>
+
+                <div class="conduit-chips-row">
+                  <span class="blueprint-chip">Data Science</span>
+                  <span class="blueprint-chip">Gemini AI</span>
+                  <span class="blueprint-chip">SAP Analytics Cloud</span>
+                  <span class="blueprint-chip">Machine Learning</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- UNIFIED PROJECTS COMMAND CENTER SECTION -->
+    <section class="section-padding projects-section" id="projects" data-projects-mode="featured">
+
+      <!-- Background Screen-Bleed Watermark & Blueprint Matrix -->
+      <div class="section-backdrop-decor" aria-hidden="true">
+        <div class="backdrop-watermark-text">SYSTEMS</div>
+        <div class="backdrop-sector-tag">// SEC.02.PRODUCTION</div>
+        <div class="backdrop-coord-tag">NODE.JS // RUST // GRAPHQL // 60FPS VIEWPORTS</div>
+        <span class="backdrop-grid-crosshair tl">+</span>
+        <span class="backdrop-grid-crosshair tr">+</span>
+        <span class="backdrop-grid-crosshair bl">+</span>
+        <span class="backdrop-grid-crosshair br">+</span>
+      </div>
+
+      <div class="section-container">
+
+        <!-- Unified Projects Command Header with Integrated HUD Mode Switcher -->
+        <div class="projects-command-header reveal-item">
+          <div class="header-text-block">
+            <h2 class="bespoke-section-title">PROJECTS &amp; REPOSITORIES<span class="dot-orange">.</span></h2>
+            <p class="bespoke-section-subtitle" id="projectsHeaderSubtitle">FLAGSHIP DEPLOYMENTS WITH LIVE 3D
+              INTERACTIVE VIEWPORTS</p>
+          </div>
+
+          <!-- Futuristic Segmented View Switcher -->
+          <div class="projects-mode-switcher" id="projectsModeSwitcher" role="tablist" aria-label="Project View Modes">
+            <button class="mode-switch-btn active" data-mode="featured" role="tab" aria-selected="true"
+              id="modeFeaturedBtn">
+              <i data-lucide="layers"></i>
+              <span>FEATURED (3)</span>
+            </button>
+            <button class="mode-switch-btn" data-mode="archive" role="tab" aria-selected="false" id="modeArchiveBtn">
+              <i data-lucide="database"></i>
+              <span>ALL ARCHIVES (6+)</span>
+            </button>
+            <div class="mode-switcher-glider" id="modeGlider"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: FEATURED MONOLITHS SHOWCASE -->
+        <div class="projects-featured-pane active" id="projectsFeaturedPane">
+          <div class="monolith-projects-grid">
+
+            <!-- PROJECT 1: MANGAMATCH -->
+            <article class="monolith-card reveal-item" data-project="mangamatch">
+              <div class="monolith-inner glass-panel">
+
+                <!-- Top Meta Row with Slide Tracker -->
+                <div class="monolith-top-meta">
+                  <div class="meta-left">
+                    <span class="monolith-num text-orange">01</span>
+                    <span class="monolith-cat">DISCOVERY &amp; AI</span>
+                  </div>
+                  <div class="slide-tracker">
+                    <span class="slide-dot active" data-slide-index="0"></span>
+                    <span class="slide-dot" data-slide-index="1"></span>
+                    <span class="slide-dot" data-slide-index="2"></span>
+                  </div>
+                </div>
+
+                <!-- Expanding Media Viewport with 3 Flashing Slides -->
+                <div class="monolith-media-frame">
+                  <div class="slideshow-track">
+                    <img src="/assets/mangamatch-home.webp" alt="MangaMatch Homepage"
+                      class="slider-img slide-view-1 active">
+                    <img src="/assets/mangamatch-detail.webp" alt="MangaMatch Recommendations"
+                      class="slider-img slide-view-2">
+                    <img src="/assets/mangamatch-recommend.webp" alt="MangaMatch Details"
+                      class="slider-img slide-view-3">
+                  </div>
+                  <div class="laser-scanner"></div>
+                  <div class="frame-crosshairs top-left"></div>
+                  <div class="frame-crosshairs bottom-right"></div>
+                  <div class="slide-counter-badge">
+                    <span class="curr-slide-num">01</span> / <span>03</span>
+                  </div>
+                </div>
+
+                <!-- Project Info & Expandable Short Description -->
+                <div class="monolith-content-wrap">
+                  <div class="monolith-header-block">
+                    <h3 class="monolith-title">MangaMatch</h3>
+                    <p class="monolith-tagline">AI-Powered Manga Discovery &amp; Reading Library</p>
+                  </div>
+
+                  <!-- Concise short description (Smoothly reveals and expands on hover) -->
+                  <p class="monolith-description">
+                    A manga tracker that builds your reading library and turns it into tailored AI recommendations with
+                    Gemini, cross-referenced against AniList API with reading status management and custom filters.
+                  </p>
+
+                  <div class="monolith-card-footer">
+                    <div class="monolith-tags">
+                      <span class="tech-tag">Next.js</span>
+                      <span class="tech-tag">TypeScript</span>
+                      <span class="tech-tag">Prisma</span>
+                      <span class="tech-tag">AniList API</span>
+                      <span class="tech-tag">Gemini AI</span>
+                    </div>
+                    <a href="https://github.com/yyytsaB/MangaMatch" target="_blank" rel="noopener"
+                      class="btn btn-orange btn-sm glow-btn monolith-launch-btn magnetic-target">
+                      VIEW SOURCE <i data-lucide="arrow-up-right"></i>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- PROJECT 2: PINOY CRAFT -->
+            <article class="monolith-card reveal-item" data-project="pinoycraft">
+              <div class="monolith-inner glass-panel">
+
+                <!-- Top Meta Row with Slide Tracker -->
+                <div class="monolith-top-meta">
+                  <div class="meta-left">
+                    <span class="monolith-num text-orange">02</span>
+                    <span class="monolith-cat">HERITAGE E-COMMERCE</span>
+                  </div>
+                  <div class="slide-tracker">
+                    <span class="slide-dot active" data-slide-index="0"></span>
+                    <span class="slide-dot" data-slide-index="1"></span>
+                    <span class="slide-dot" data-slide-index="2"></span>
+                  </div>
+                </div>
+
+                <!-- Expanding Media Viewport with 3 Flashing Slides -->
+                <div class="monolith-media-frame">
+                  <div class="slideshow-track">
+                    <img src="/assets/pinoy-hero.webp" alt="Pinoy Craft Homepage"
+                      class="slider-img slide-view-1 active">
+                    <img src="/assets/pinoy-about.webp  " alt="Pinoy Craft Shop Grid" class="slider-img slide-view-2">
+                    <img src="/assets/pinoy-shop.webp" alt="Pinoy Craft Heritage About" class="slider-img slide-view-3">
+                  </div>
+                  <div class="laser-scanner"></div>
+                  <div class="frame-crosshairs top-left"></div>
+                  <div class="frame-crosshairs bottom-right"></div>
+                  <div class="slide-counter-badge">
+                    <span class="curr-slide-num">01</span> / <span>03</span>
+                  </div>
+                </div>
+
+                <!-- Project Info & Expandable Short Description -->
+                <div class="monolith-content-wrap">
+                  <div class="monolith-header-block">
+                    <h3 class="monolith-title">Pinoy Craft &amp; Collection</h3>
+                    <p class="monolith-tagline">Handwoven Goods E-Commerce Storefront</p>
+                  </div>
+
+                  <!-- Concise short description (Smoothly reveals and expands on hover) -->
+                  <p class="monolith-description">
+                    A four-page e-commerce storefront for handcrafted Filipino goods featuring a bespoke heritage design
+                    system, interactive product catalogue, and persistent localStorage cart drawer.
+                  </p>
+
+                  <div class="monolith-card-footer">
+                    <div class="monolith-tags">
+                      <span class="tech-tag">HTML5</span>
+                      <span class="tech-tag">CSS3</span>
+                      <span class="tech-tag">JavaScript</span>
+                      <span class="tech-tag">localStorage</span>
+                    </div>
+                    <a href="http://pinoycraftandcollection.netlify.app/" target="_blank" rel="noopener"
+                      class="btn btn-orange btn-sm glow-btn monolith-launch-btn magnetic-target">
+                      LIVE SITE <i data-lucide="arrow-up-right"></i>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- PROJECT 3: KORY -->
+            <article class="monolith-card reveal-item" data-project="kory">
+              <div class="monolith-inner glass-panel">
+
+                <!-- Top Meta Row with Slide Tracker -->
+                <div class="monolith-top-meta">
+                  <div class="meta-left">
+                    <span class="monolith-num text-orange">03</span>
+                    <span class="monolith-cat">DESKTOP APP &amp; AI WORKSPACE</span>
+                  </div>
+                  <div class="slide-tracker">
+                    <span class="slide-dot active" data-slide-index="0"></span>
+                    <span class="slide-dot" data-slide-index="1"></span>
+                    <span class="slide-dot" data-slide-index="2"></span>
+                  </div>
+                </div>
+
+                <!-- Expanding Media Viewport with 3 Flashing Slides -->
+                <div class="monolith-media-frame">
+                  <div class="slideshow-track">
+                    <img src="/assets/kory-login.webp" alt="Kory Dashboard" class="slider-img slide-view-1 active">
+                    <img src="/assets/kory-dashboard.webp" alt="Kory Google OAuth Login"
+                      class="slider-img slide-view-2">
+                    <img src="/assets/kory-reply.webp" alt="Kory AI Reply Scoring" class="slider-img slide-view-3">
+                  </div>
+                  <div class="laser-scanner"></div>
+                  <div class="frame-crosshairs top-left"></div>
+                  <div class="frame-crosshairs bottom-right"></div>
+                  <div class="slide-counter-badge">
+                    <span class="curr-slide-num">01</span> / <span>03</span>
+                  </div>
+                </div>
+
+                <!-- Project Info & Expandable Short Description -->
+                <div class="monolith-content-wrap">
+                  <div class="monolith-header-block">
+                    <h3 class="monolith-title">KORY</h3>
+                    <p class="monolith-tagline">Academic Gmail Inbox Assistant &amp; AI Reply Drafter</p>
+                  </div>
+
+                  <!-- Concise short description (Smoothly reveals and expands on hover) -->
+                  <p class="monolith-description">
+                    A desktop email assistant for academic professionals that auto-categorizes inboxes into six priority
+                    tiers and drafts AI-scored replies using Google Gemini and Gmail API.
+                  </p>
+
+                  <div class="monolith-card-footer">
+                    <div class="monolith-tags">
+                      <span class="tech-tag">C# · .NET 8</span>
+                      <span class="tech-tag">WinForms</span>
+                      <span class="tech-tag">Gmail API</span>
+                      <span class="tech-tag">Gemini AI</span>
+                      <span class="tech-tag">OAuth2</span>
+                    </div>
+                    <a href="https://github.com/manalogadiel/Kory_Project_AI_Email_Manager" target="_blank"
+                      rel="noopener" class="btn btn-orange btn-sm glow-btn monolith-launch-btn magnetic-target">
+                      VIEW REPO <i data-lucide="arrow-up-right"></i>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Bottom Telemetry Bridge Bar -->
+          <div class="projects-archive-bridge glass-panel reveal-item">
+            <div class="bridge-telemetry">
+              <div class="telemetry-pulse-dot"></div>
+              <div class="bridge-stat-group">
+                <span class="bridge-stat-label">INDEXED REPOSITORIES</span>
+                <span class="bridge-stat-val">3 FLAGSHIPS // 6 DEPLOYMENTS</span>
+              </div>
+              <div class="bridge-divider"></div>
+              <div class="bridge-stat-group hide-mobile">
+                <span class="bridge-stat-label">QUERY ENGINE</span>
+                <span class="bridge-stat-val">SUB-50ms REDIS EDGE</span>
+              </div>
+            </div>
+
+            <button class="btn btn-outline btn-sm bridge-expand-btn magnetic-target" id="expandArchiveLedgerBtn">
+              <span>EXPLORE ALL ARCHIVES (4)</span>
+              <i data-lucide="arrow-down-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 2: EMBEDDED SYSTEM REPO & ARCHIVE LEDGER -->
+        <div class="projects-archive-pane" id="projectsArchivePane">
+
+          <!-- Top Control HUD: Filter Pills + Real-Time Search -->
+          <div class="archive-controls-bar glass-panel">
+            <div class="archive-filters" id="archiveFilters">
+              <button class="filter-btn active" data-filter="all">ALL <span class="filter-count">4</span></button>
+              <button class="filter-btn" data-filter="open-source">OPEN SOURCE <span
+                  class="filter-count">1</span></button>
+              <button class="filter-btn" data-filter="client">CLIENT WORK <span class="filter-count">1</span></button>
+              <button class="filter-btn" data-filter="internal">INTERNAL TOOL <span
+                  class="filter-count">1</span></button>
+              <button class="filter-btn" data-filter="product">PRODUCT <span class="filter-count">1</span></button>
+            </div>
+
+            <!-- Instant Search Input -->
+            <div class="archive-search-wrap">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="archiveSearchInput"
+                placeholder="Filter by name, tech (e.g. Next.js, C#, JavaScript)..."
+                aria-label="Search project archive">
+              <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" style="display: none;">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Telemetry Status Bar -->
+          <div class="archive-telemetry-hud">
+            <div class="hud-stat">
+              <span class="hud-label">STATUS</span>
+              <span class="hud-val text-accent"><span class="dot-live"></span> SYNCED</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">SHOWING</span>
+              <span class="hud-val" id="archiveShowingCount">4 OF 4 RECORDS</span>
+            </div>
+            <div class="hud-stat hide-mobile">
+              <span class="hud-label">INDEX</span>
+              <span class="hud-val">SHA-256 VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Archive Table Matrix -->
+          <div class="archive-table-wrapper glass-panel">
+            <table class="archive-table">
+              <thead>
+                <tr>
+                  <th>YEAR</th>
+                  <th>PROJECT</th>
+                  <th>TYPE</th>
+                  <th>BUILT WITH</th>
+                  <th class="text-right">LINK</th>
+                </tr>
+              </thead>
+              <tbody id="archiveTableBody">
+                <tr class="archive-row" data-category="product"
+                  data-tech="next.js typescript prisma anilist gemini ai mangamatch web app">
+                  <td class="col-year">2026</td>
+                  <td class="col-name">
+                    <div class="project-name-cell">
+                      <span class="p-title">MangaMatch</span>
+                      <span class="p-desc-sub">AI-powered manga tracker &amp; tailored recommendation library</span>
+                    </div>
+                  </td>
+                  <td class="col-type"><span class="table-badge badge-product">Web App</span></td>
+                  <td class="col-tech">
+                    <div class="tech-chip-list">
+                      <span class="tech-chip">Next.js</span>
+                      <span class="tech-chip">TypeScript</span>
+                      <span class="tech-chip">Prisma</span>
+                      <span class="tech-chip">Gemini AI</span>
+                    </div>
+                  </td>
+                  <td class="col-link text-right"><a href="https://github.com/yyytsaB/MangaMatch" target="_blank"
+                      rel="noopener" class="table-icon-link" aria-label="View MangaMatch repo"><i
+                        data-lucide="arrow-up-right"></i></a></td>
+                </tr>
+                <tr class="archive-row" data-category="internal"
+                  data-tech="html css javascript gsap webgl portfolio interaction">
+                  <td class="col-year">2026</td>
+                  <td class="col-name">
+                    <div class="project-name-cell">
+                      <span class="p-title">This Portfolio Site</span>
+                      <span class="p-desc-sub">Cyber-aesthetic portfolio with GSAP motion system &amp; WebGL dither
+                        canvas</span>
+                    </div>
+                  </td>
+                  <td class="col-type"><span class="table-badge badge-internal">Portfolio</span></td>
+                  <td class="col-tech">
+                    <div class="tech-chip-list">
+                      <span class="tech-chip">HTML5</span>
+                      <span class="tech-chip">CSS3</span>
+                      <span class="tech-chip">GSAP</span>
+                      <span class="tech-chip">WebGL</span>
+                    </div>
+                  </td>
+                  <td class="col-link text-right"><a href="#hero" class="table-icon-link"
+                      aria-label="View Portfolio Top"><i data-lucide="arrow-up-right"></i></a></td>
+                </tr>
+                <tr class="archive-row" data-category="client"
+                  data-tech="html css javascript localstorage pinoy craft storefront bayong">
+                  <td class="col-year">2025</td>
+                  <td class="col-name">
+                    <div class="project-name-cell">
+                      <span class="p-title">Pinoy Craft &amp; Collection</span>
+                      <span class="p-desc-sub">Four-page e-commerce storefront for handcrafted Filipino goods</span>
+                    </div>
+                  </td>
+                  <td class="col-type"><span class="table-badge badge-client">Storefront</span></td>
+                  <td class="col-tech">
+                    <div class="tech-chip-list">
+                      <span class="tech-chip">HTML5</span>
+                      <span class="tech-chip">CSS3</span>
+                      <span class="tech-chip">JavaScript</span>
+                      <span class="tech-chip">localStorage</span>
+                    </div>
+                  </td>
+                  <td class="col-link text-right"><a href="http://pinoycraftandcollection.netlify.app/" target="_blank"
+                      rel="noopener" class="table-icon-link" aria-label="View Pinoy Craft live site"><i
+                        data-lucide="arrow-up-right"></i></a></td>
+                </tr>
+                <tr class="archive-row" data-category="open-source"
+                  data-tech="c# .net 8 winforms gmail api gemini ai kory email assistant">
+                  <td class="col-year">2025</td>
+                  <td class="col-name">
+                    <div class="project-name-cell">
+                      <span class="p-title">KORY Email Assistant</span>
+                      <span class="p-desc-sub">Academic Gmail inbox auto-categorizer &amp; AI reply drafter</span>
+                    </div>
+                  </td>
+                  <td class="col-type"><span class="table-badge badge-os">Desktop App</span></td>
+                  <td class="col-tech">
+                    <div class="tech-chip-list">
+                      <span class="tech-chip">C# · .NET 8</span>
+                      <span class="tech-chip">WinForms</span>
+                      <span class="tech-chip">Gmail API</span>
+                      <span class="tech-chip">Gemini AI</span>
+                    </div>
+                  </td>
+                  <td class="col-link text-right"><a
+                      href="https://github.com/manalogadiel/Kory_Project_AI_Email_Manager" target="_blank"
+                      rel="noopener" class="table-icon-link" aria-label="View KORY repo"><i
+                        data-lucide="arrow-up-right"></i></a></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Empty Search State -->
+            <div class="archive-empty-state" id="archiveEmptyState" style="display: none;">
+              <i data-lucide="search-x" class="empty-icon"></i>
+              <div class="empty-title">NO REPOSITORIES FOUND</div>
+              <div class="empty-desc">No indexed deployments matched your search parameters. Try searching for "Rust",
+                "React", or "Go".</div>
+              <button class="btn btn-outline btn-sm" id="resetSearchBtn">RESET FILTERS</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS & TECHNOLOGIES SECTION: GRAND SPATIAL RADAR ARENA -->
+    <section class="section-padding arsenal-section" id="arsenal">
+
+      <!-- Background Screen-Bleed Watermark & Blueprint Matrix -->
+      <div class="section-backdrop-decor" aria-hidden="true">
+        <div class="backdrop-watermark-text">ARSENAL</div>
+        <div class="backdrop-sector-tag">// SEC.03.MATRIX</div>
+        <div class="backdrop-coord-tag">RADAR 2.4GHz // 12 POLAR NODES ONLINE // RAFT CONSENSUS</div>
+        <span class="backdrop-grid-crosshair tl">+</span>
+        <span class="backdrop-grid-crosshair tr">+</span>
+        <span class="backdrop-grid-crosshair bl">+</span>
+        <span class="backdrop-grid-crosshair br">+</span>
+      </div>
+
+      <div class="section-container">
+
+        <!-- Bespoke Radar Command Center Header (Two-Column Layout: Left Title & Tabs, Right Description HUD) -->
+        <div class="arsenal-command-header reveal-item">
+          <div class="header-left-block">
+            <h2 class="bespoke-section-title">SKILLS &amp; TECHNOLOGIES<span class="dot-orange">.</span></h2>
+            <p class="bespoke-section-subtitle">INTERACTIVE ORBITAL MAPPING CATEGORIZED BY MASTERY AND PRODUCTION DOMAIN
+            </p>
+
+            <!-- Filter Category Tabs: All, Languages, Frontend, Backend & Data, Tools & Hardware -->
+            <div class="matrix-filter-bar" id="arsenalFilters">
+              <button class="matrix-tab active" data-category="all">
+                <i data-lucide="layers"></i> <span>ALL (23)</span>
+              </button>
+              <button class="matrix-tab" data-category="lang">
+                <i data-lucide="code-2"></i> <span>LANGUAGES (7)</span>
+              </button>
+              <button class="matrix-tab" data-category="front">
+                <i data-lucide="layout"></i> <span>FRONTEND (5)</span>
+              </button>
+              <button class="matrix-tab" data-category="back">
+                <i data-lucide="server"></i> <span>BACKEND &amp; DATA (6)</span>
+              </button>
+              <button class="matrix-tab" data-category="tools">
+                <i data-lucide="wrench"></i> <span>TOOLS &amp; HARDWARE (5)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top-Right Telemetry & Language Description Box -->
+          <div class="radar-telemetry-dock glass-panel header-telemetry-hud" id="hologramHud">
+            <div class="dock-top-row">
+              <div class="dock-icon-box" id="dockIconWrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path
+                    d="M1.5 0h21A1.5 1.5 0 0 1 24 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 22.5v-21A1.5 1.5 0 0 1 1.5 0zm10.74 14.54a5.04 5.04 0 0 0-1.84-.36c-.95 0-1.5.42-1.5 1.07 0 .7.62.97 1.83 1.45 2.1.84 3.12 1.8 3.12 3.52 0 2.22-1.74 3.78-4.5 3.78a8.3 8.3 0 0 1-3.64-.81l.66-2.22c.9.52 2.05.86 3.01.86 1.08 0 1.68-.45 1.68-1.16 0-.7-.57-1.02-1.86-1.55-2.03-.83-3.04-1.79-3.04-3.41 0-2.12 1.63-3.67 4.19-3.67 1.25 0 2.37.28 3.13.68l-.66 2.14zM24 10.9v2.24h-3.4v9.86h-2.76v-9.86h-3.38V10.9H24z" />
+                </svg>
+              </div>
+              <div class="dock-identity-header">
+                <div class="dock-title-badges">
+                  <span class="dock-skill-title" id="holoTitle">TypeScript</span>
+                  <span class="dock-role-badge" id="dockRoleBadge">LANGUAGES // DAILY DRIVER</span>
+                </div>
+                <div class="dock-proficiency-wrap">
+                  <div class="dock-proficiency-bar">
+                    <div class="dock-proficiency-fill" id="dockProficiencyFill" style="width: 85%;"></div>
+                  </div>
+                  <span class="dock-proficiency-pct" id="dockProficiencyPct">85%</span>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-xs dock-archive-btn" id="dockArchiveBtn" data-skill-query="typescript"
+                title="Filter Project Archive">
+                <span>FILTER REPOS</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+
+            <p class="dock-desc-text" id="holoDetail">Type-safe frontend and full-stack development, strict compiler
+              configurations and data modeling in MangaMatch.</p>
+
+            <div class="dock-chips" id="dockChipList">
+              <span class="tech-chip">MangaMatch</span>
+              <span class="tech-chip">Daily Driver</span>
+              <span class="tech-chip">Strict Typing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grand Unobstructed Spatial Radar Arena -->
+        <div class="orbital-radar-stage reveal-item" id="orbitalRadarStage">
+
+          <!-- High-Precision Dynamic SVG Radar Overlay & Vector Constellation -->
+          <svg class="constellation-svg" id="radarSvg">
+            <defs>
+              <radialGradient id="radarSweepGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.15)" />
+                <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Polar Coordinate Grid Lines -->
+            <line id="radarGridH" class="radar-grid-line" />
+            <line id="radarGridV" class="radar-grid-line" />
+            <line id="radarGridD1" class="radar-diag-line" />
+            <line id="radarGridD2" class="radar-diag-line" />
+
+            <!-- Concentric Orbit Range Rings Strictly Mapped to Mastery -->
+            <circle id="radarRing1" class="orbit-ring ring-p98" />
+            <circle id="radarRing2" class="orbit-ring ring-p96" />
+            <circle id="radarRing3" class="orbit-ring ring-p94" />
+            <circle id="radarRing4" class="orbit-ring ring-p90" />
+            <circle id="radarRing5" class="orbit-ring ring-p85" />
+
+            <!-- Rotating Radar Sweep Line -->
+            <g id="radarSweepGroup" class="radar-sweep-group">
+              <line id="radarSweepBeam" class="radar-sweep-beam" />
+            </g>
+
+            <!-- Vector Connector Laser Beams Dynamically Locked to Pill Centers -->
+            <!-- Languages -->
+            <line class="laser-beam beam-ts" data-target="node-ts" />
+            <line class="laser-beam beam-js" data-target="node-js" />
+            <line class="laser-beam beam-csharp" data-target="node-csharp" />
+            <line class="laser-beam beam-python" data-target="node-python" />
+            <line class="laser-beam beam-java" data-target="node-java" />
+            <line class="laser-beam beam-cpp" data-target="node-cpp" />
+            <line class="laser-beam beam-sql" data-target="node-sql" />
+
+            <!-- Frontend -->
+            <line class="laser-beam beam-html" data-target="node-html" />
+            <line class="laser-beam beam-css" data-target="node-css" />
+            <line class="laser-beam beam-react" data-target="node-react" />
+            <line class="laser-beam beam-next" data-target="node-next" />
+            <line class="laser-beam beam-gsap" data-target="node-gsap" />
+
+            <!-- Backend & Data -->
+            <line class="laser-beam beam-node" data-target="node-node" />
+            <line class="laser-beam beam-dotnet" data-target="node-dotnet" />
+            <line class="laser-beam beam-prisma" data-target="node-prisma" />
+            <line class="laser-beam beam-sqlite" data-target="node-sqlite" />
+            <line class="laser-beam beam-mysql" data-target="node-mysql" />
+            <line class="laser-beam beam-gemini" data-target="node-gemini" />
+
+            <!-- Tools & Hardware -->
+            <line class="laser-beam beam-git" data-target="node-git" />
+            <line class="laser-beam beam-github" data-target="node-github" />
+            <line class="laser-beam beam-vscode" data-target="node-vscode" />
+            <line class="laser-beam beam-arduino" data-target="node-arduino" />
+            <line class="laser-beam beam-raspi" data-target="node-raspi" />
+          </svg>
+
+          <!-- Central Pulsar Reactor Core -->
+          <div class="central-core-node">
+            <div class="core-pulsar"></div>
+            <div class="core-reticle"></div>
+            <span class="core-title">TECH<br>STACK</span>
+            <span class="core-sub">23 NODES</span>
+          </div>
+
+          <!-- SKILL NODES EXTRACTED FROM CONSTELLATION DATA -->
+
+          <!-- ==================== 1. LANGUAGES (7) ==================== -->
+          <!-- TypeScript -->
+          <div class="spatial-node node-ts p-85 active" data-category="lang" data-skill="TypeScript" data-pct="85%"
+            data-cat="Languages" data-level="Daily Driver"
+            data-detail="Primary language for type-safe frontend and full-stack development, strict compiler configurations and data modeling in MangaMatch."
+            data-chips="MangaMatch,Daily Driver,Strict Typing">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M1.5 0h21A1.5 1.5 0 0 1 24 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 22.5v-21A1.5 1.5 0 0 1 1.5 0zm10.74 14.54a5.04 5.04 0 0 0-1.84-.36c-.95 0-1.5.42-1.5 1.07 0 .7.62.97 1.83 1.45 2.1.84 3.12 1.8 3.12 3.52 0 2.22-1.74 3.78-4.5 3.78a8.3 8.3 0 0 1-3.64-.81l.66-2.22c.9.52 2.05.86 3.01.86 1.08 0 1.68-.45 1.68-1.16 0-.7-.57-1.02-1.86-1.55-2.03-.83-3.04-1.79-3.04-3.41 0-2.12 1.63-3.67 4.19-3.67 1.25 0 2.37.28 3.13.68l-.66 2.14zM24 10.9v2.24h-3.4v9.86h-2.76v-9.86h-3.38V10.9H24z" />
+                </svg>
+              </span>
+              <span class="node-text">TypeScript <small class="text-accent">85%</small></span>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="spatial-node node-js p-90" data-category="lang" data-skill="JavaScript" data-pct="90%"
+            data-cat="Languages" data-level="Daily Driver"
+            data-detail="Core language for client-side interactivity, asynchronous APIs, DOM orchestration, and everything on this page."
+            data-chips="Everything on this page,Daily Driver,ES6+">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.017-.888-1.798-2.175-2.316l-.822-.334c-.702-.292-1.02-.631-1.02-1.063 0-.485.412-.862 1.072-.862.684 0 1.085.343 1.264.843l1.92-.81c-.39-1.002-1.32-1.713-2.92-1.713-1.89 0-3.23 1.15-3.23 2.76 0 1.24.77 2.05 2.13 2.59l.82.33c.87.35 1.16.74 1.16 1.22 0 .54-.51 1-1.29 1-.95 0-1.48-.48-1.78-1.12l-1.94.88c.49 1.15 1.57 1.94 3.44 1.94 2.27 0 3.51-1.21 3.51-2.96l.13-.39zm-8.47-5.836h-2.16v6.64c0 1.48-.7 2.05-1.92 2.05-.7 0-1.28-.21-1.63-.51l-.54 1.77c.56.39 1.44.66 2.47.66 2.37 0 3.78-1.23 3.78-3.77v-6.84z" />
+                </svg>
+              </span>
+              <span class="node-text">JavaScript <small class="text-accent">90%</small></span>
+            </div>
+          </div>
+
+          <!-- C# -->
+          <div class="spatial-node node-csharp p-85" data-category="lang" data-skill="C#" data-pct="85%"
+            data-cat="Languages" data-level="Daily Driver"
+            data-detail="Building high-performance Windows desktop applications, robust OOP architecture, and asynchronous desktop services in KORY."
+            data-chips="KORY (.NET 8),Daily Driver,WinForms">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M11.5 2C6.25 2 2 6.25 2 11.5S6.25 21 11.5 21c3.8 0 7.07-2.22 8.57-5.46l-2.73-1.17c-.98 2.15-3.15 3.63-5.84 3.63-3.59 0-6.5-2.91-6.5-6.5S7.91 5 11.5 5c2.69 0 4.86 1.48 5.84 3.63l2.73-1.17C18.57 4.22 15.3 2 11.5 2zm9.5 7h-1.5V7.5h-1V9H17v1h1.5v1.5h1V10H21V9zm-2.5 4h-1.5v-1.5h-1V13H15v1h1.5v1.5h1V14H19v-1z" />
+                </svg>
+              </span>
+              <span class="node-text">C# <small class="text-accent">85%</small></span>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div class="spatial-node node-python p-80" data-category="lang" data-skill="Python" data-pct="80%"
+            data-cat="Languages" data-level="Comfortable"
+            data-detail="Data science exploration, scripting, machine learning foundations, and exploratory data analysis."
+            data-chips="Data science study,Comfortable,Scripting">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M11.91 0c-3.1 0-4.9.43-5.74 1.15-.84.72-.94 1.84-.94 3.32v1.5h6.9v1H3.6c-1.3 0-2.33.8-2.8 1.93-.5 1.1-.38 2.52-.38 4.1v.77c0 1.58.12 3 .62 4.1.5 1.1 1.53 1.9 2.83 1.9h2.3v-3.08c0-1.7.75-3.3 2.1-4.22 1.34-.92 3-1.22 4.7-.84.8.18 1.55.53 2.2 1.02.66.5 1.16 1.15 1.48 1.9.3.74.46 1.55.46 2.37v2.85h3.08c1.3 0 2.33-.8 2.8-1.93.5-1.1.38-2.52.38-4.1v-.77c0-1.58-.12-3-.62-4.1-.5-1.1-1.53-1.9-2.83-1.9h-2.3v3.08c0 1.7-.75 3.3-2.1 4.22-1.34.92-3 1.22-4.7.84-.8-.18-1.55-.53-2.2-1.02-.66-.5-1.16-1.15-1.48-1.9-.3-.74-.46-1.55-.46-2.37V3.5h5.4V0h-5.4zM9 2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 17a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                </svg>
+              </span>
+              <span class="node-text">Python <small class="text-accent">80%</small></span>
+            </div>
+          </div>
+
+          <!-- Java -->
+          <div class="spatial-node node-java p-80" data-category="lang" data-skill="Java" data-pct="80%"
+            data-cat="Languages" data-level="Comfortable"
+            data-detail="Object-oriented programming, data structures, algorithms, and academic systems coursework at BatStateU."
+            data-chips="Coursework · DSA,Comfortable,OOP">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+              </span>
+              <span class="node-text">Java <small class="text-accent">80%</small></span>
+            </div>
+          </div>
+
+          <!-- C++ -->
+          <div class="spatial-node node-cpp p-65" data-category="lang" data-skill="C++" data-pct="65%"
+            data-cat="Languages" data-level="Comfortable"
+            data-detail="Low-level programming, microcontrollers, embedded hardware builds, and Arduino tinkering."
+            data-chips="Arduino builds,Comfortable,Embedded">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M11 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-5 8a5 5 0 1 1 9.9 1h-2.1a3 3 0 1 0-5.8-1zm14-1h-1V9h-1v2h-1v1h1v2h1v-2h1zm4 0h-1V9h-1v2h-1v1h1v2h1v-2h1z" />
+                </svg>
+              </span>
+              <span class="node-text">C++ <small class="text-accent">65%</small></span>
+            </div>
+          </div>
+
+          <!-- SQL -->
+          <div class="spatial-node node-sql p-70" data-category="lang" data-skill="SQL" data-pct="70%"
+            data-cat="Languages" data-level="Comfortable"
+            data-detail="Relational database querying, schema design, table relationships, and data manipulation across MySQL and SQLite."
+            data-chips="MySQL · SQLite,Comfortable,Queries">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                  <path d="M3 12a9 3 0 0 0 18 0"></path>
+                </svg>
+              </span>
+              <span class="node-text">SQL <small class="text-accent">70%</small></span>
+            </div>
+          </div>
+
+          <!-- ==================== 2. FRONTEND (5) ==================== -->
+          <!-- HTML5 -->
+          <div class="spatial-node node-html p-95" data-category="front" data-skill="HTML5" data-pct="95%"
+            data-cat="Frontend" data-level="Daily Driver"
+            data-detail="Semantic document structures, accessibility, responsive markup, and modern web application foundations in Pinoy Craft."
+            data-chips="Pinoy Craft,Daily Driver,Semantic UI">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
+              </span>
+              <span class="node-text">HTML5 <small class="text-accent">95%</small></span>
+            </div>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="spatial-node node-css p-90" data-category="front" data-skill="CSS3" data-pct="90%"
+            data-cat="Frontend" data-level="Daily Driver"
+            data-detail="Custom CSS architecture, CSS custom property tokens, flexbox/grid layouts, and responsive design systems."
+            data-chips="Pinoy Craft,Daily Driver,Tokens">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                  <path
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z">
+                  </path>
+                </svg>
+              </span>
+              <span class="node-text">CSS3 <small class="text-accent">90%</small></span>
+            </div>
+          </div>
+
+          <!-- React -->
+          <div class="spatial-node node-react p-75" data-category="front" data-skill="React" data-pct="75%"
+            data-cat="Frontend" data-level="Building with"
+            data-detail="Component-driven user interfaces, state management, custom hooks, and modern frontend application development in MangaMatch."
+            data-chips="MangaMatch,Building with,Hooks">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="-11.5 -10.23 23 20.46" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="1.2">
+                  <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+                  <g stroke="currentColor">
+                    <ellipse rx="11" ry="4.2" />
+                    <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                    <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                  </g>
+                </svg>
+              </span>
+              <span class="node-text">React <small class="text-accent">75%</small></span>
+            </div>
+          </div>
+
+          <!-- Next.js -->
+          <div class="spatial-node node-next p-75" data-category="front" data-skill="Next.js" data-pct="75%"
+            data-cat="Frontend" data-level="Building with"
+            data-detail="Full-stack React framework with App Router, server-side rendering, API routes, and optimized client performance in MangaMatch."
+            data-chips="MangaMatch,Building with,App Router">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 180 180" width="16" height="16" fill="currentColor">
+                  <circle cx="90" cy="90" fill="black" r="88" stroke="white" stroke-width="10" />
+                  <path d="M149.5 163.5L68.5 60H54v60h12V75.5L140 171.5c3.5-2.5 6.7-5.2 9.5-8z" fill="white" />
+                  <path d="M115 60h12v60h-12z" fill="white" />
+                </svg>
+              </span>
+              <span class="node-text">Next.js <small class="text-accent">75%</small></span>
+            </div>
+          </div>
+
+          <!-- GSAP -->
+          <div class="spatial-node node-gsap p-70" data-category="front" data-skill="GSAP" data-pct="70%"
+            data-cat="Frontend" data-level="Building with"
+            data-detail="High-performance scripted web animations, ScrollTrigger timelines, kinetic typography, and smooth UX motion in this portfolio."
+            data-chips="This portfolio,Building with,ScrollTrigger">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </span>
+              <span class="node-text">GSAP <small class="text-accent">70%</small></span>
+            </div>
+          </div>
+
+          <!-- ==================== 3. BACKEND & DATA (6) ==================== -->
+          <!-- Node.js -->
+          <div class="spatial-node node-node p-70" data-category="back" data-skill="Node.js" data-pct="70%"
+            data-cat="Backend & Data" data-level="Comfortable"
+            data-detail="Server-side JavaScript runtime for backend services, build tools, package management, and API orchestration in MangaMatch."
+            data-chips="MangaMatch,Comfortable,Runtime">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2L2 7.7v11.6L12 25l10-5.7V7.7L12 2zm0 2.2l7.8 4.5-3.4 2-4.4-2.5v-4zm-1 0v4L6.6 10.7 3.2 8.7 11 4.2zm-8 6.3l3.4 2v6.6l-3.4-2V10.5zm9 11.2l-3.4-2V13l3.4 2v6.7zm2 0V15l3.4-2v6.7l-3.4 2zm7-4.6l-3.4 2v-6.6l3.4-2v6.6z" />
+                </svg>
+              </span>
+              <span class="node-text">Node.js <small class="text-accent">70%</small></span>
+            </div>
+          </div>
+
+          <!-- .NET 8 -->
+          <div class="spatial-node node-dotnet p-80" data-category="back" data-skill=".NET 8" data-pct="80%"
+            data-cat="Backend & Data" data-level="Comfortable"
+            data-detail="Enterprise cross-platform development framework powering KORY's desktop client, asynchronous workflows, and API sync."
+            data-chips="KORY,Comfortable,C# .NET">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                  <path d="M6 12h4"></path>
+                  <path d="M14 8v8"></path>
+                  <path d="M14 12h4"></path>
+                </svg>
+              </span>
+              <span class="node-text">.NET 8 <small class="text-accent">80%</small></span>
+            </div>
+          </div>
+
+          <!-- Prisma -->
+          <div class="spatial-node node-prisma p-65" data-category="back" data-skill="Prisma" data-pct="65%"
+            data-cat="Backend & Data" data-level="Building with"
+            data-detail="Next-generation type-safe ORM for database migrations, relational schema modeling, and seamless TypeScript queries in MangaMatch."
+            data-chips="MangaMatch,Building with,Type-Safe ORM">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12.44 2.1a1 1 0 0 0-1.6 0L2.1 14.86a1 1 0 0 0 .54 1.57l8.74 2.82 8.74-2.82a1 1 0 0 0 .54-1.57L12.44 2.1zM11.64 5.3l5.58 8.16-5.58 1.8-5.58-1.8 5.58-8.16z" />
+                </svg>
+              </span>
+              <span class="node-text">Prisma <small class="text-accent">65%</small></span>
+            </div>
+          </div>
+
+          <!-- SQLite -->
+          <div class="spatial-node node-sqlite p-70" data-category="back" data-skill="SQLite" data-pct="70%"
+            data-cat="Backend & Data" data-level="Comfortable"
+            data-detail="Lightweight embedded SQL database for local development, fast zero-configuration storage, and rapid prototyping in MangaMatch."
+            data-chips="MangaMatch,Comfortable,Embedded DB">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2C6.48 2 2 4.01 2 6.5v11C2 19.99 6.48 22 12 22s10-2.01 10-4.5v-11C22 4.01 17.52 2 12 2zm0 2c4.42 0 8 1.34 8 2.5S16.42 9 12 9 4 7.66 4 6.5 7.58 4 12 4zm8 13.5c0 1.16-3.58 2.5-8 2.5s-8-1.34-8-2.5V14.2c1.92 1.1 4.77 1.8 8 1.8s6.08-.7 8-1.8v3.3zm0-5c0 1.16-3.58 2.5-8 2.5s-8-1.34-8-2.5V9.2c1.92 1.1 4.77 1.8 8 1.8s6.08-.7 8-1.8v3.3z" />
+                </svg>
+              </span>
+              <span class="node-text">SQLite <small class="text-accent">70%</small></span>
+            </div>
+          </div>
+
+          <!-- MySQL -->
+          <div class="spatial-node node-mysql p-70" data-category="back" data-skill="MySQL" data-pct="70%"
+            data-cat="Backend & Data" data-level="Comfortable"
+            data-detail="Relational database management, multi-table joins, indexing, and academic data structures and applications."
+            data-chips="Coursework,Comfortable,RDBMS">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M21.5 12c0-5.25-4.25-9.5-9.5-9.5S2.5 6.75 2.5 12c0 4.2 2.7 7.75 6.5 8.95V17h-2v-2h2v-1.5c0-2 1.2-3.1 3-3.1.9 0 1.7.1 1.9.1v2.1h-1.3c-1 0-1.2.5-1.2 1.2V15h2.4l-.4 2h-2v4c4.1-.9 7.1-4.5 7.1-9z" />
+                </svg>
+              </span>
+              <span class="node-text">MySQL <small class="text-accent">70%</small></span>
+            </div>
+          </div>
+
+          <!-- Gemini API -->
+          <div class="spatial-node node-gemini p-65" data-category="back" data-skill="Gemini API" data-pct="65%"
+            data-cat="Backend & Data" data-level="Building with"
+            data-detail="Integrating Google Gemini AI models for intelligent email scoring, AI response drafting in KORY, and personalized manga recommendations."
+            data-chips="KORY · MangaMatch,Building with,GenAI">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                </svg>
+              </span>
+              <span class="node-text">Gemini API <small class="text-accent">65%</small></span>
+            </div>
+          </div>
+
+          <!-- ==================== 4. TOOLS & HARDWARE (5) ==================== -->
+          <!-- Git -->
+          <div class="spatial-node node-git p-85" data-category="tools" data-skill="Git" data-pct="85%"
+            data-cat="Tools & Hardware" data-level="Daily Driver"
+            data-detail="Distributed version control, branch management, conflict resolution, and atomic commit workflows across every project."
+            data-chips="Every project,Daily Driver,CLI">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M21.62 10.45L13.55 2.38a2.05 2.05 0 0 0-2.9 0L8.6 4.43l3.35 3.35a2.44 2.44 0 0 1 3.09 3.1l3.22 3.22a2.44 2.44 0 0 1 3.36 3.36 2.44 2.44 0 0 1-3.45.09l-3.18-3.18v4.54a2.44 2.44 0 1 1-1.64 0v-4.63a2.44 2.44 0 0 1-1.32-3.21L8.66 7.65 2.38 13.93a2.05 2.05 0 0 0 0 2.9l8.07 8.07a2.05 2.05 0 0 0 2.9 0l8.27-8.27a2.05 2.05 0 0 0 0-2.9z" />
+                </svg>
+              </span>
+              <span class="node-text">Git <small class="text-accent">85%</small></span>
+            </div>
+          </div>
+
+          <!-- GitHub -->
+          <div class="spatial-node node-github p-85" data-category="tools" data-skill="GitHub" data-pct="85%"
+            data-cat="Tools & Hardware" data-level="Daily Driver"
+            data-detail="Cloud repository hosting, collaborative pull requests, issue tracking, and project documentation."
+            data-chips="Every project,Daily Driver,Collaboration">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </span>
+              <span class="node-text">GitHub <small class="text-accent">85%</small></span>
+            </div>
+          </div>
+
+          <!-- VS Code -->
+          <div class="spatial-node node-vscode p-90" data-category="tools" data-skill="VS Code" data-pct="90%"
+            data-cat="Tools & Hardware" data-level="Daily Driver"
+            data-detail="Primary development environment with custom extensions, debugger integrations, and multi-language workspaces."
+            data-chips="Home base,Daily Driver,IDE">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.276A1 1 0 0 0 .32 8.715L4.4 12 .32 15.285a1 1 0 0 0 .007 1.439l1.322 1.217a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z" />
+                </svg>
+              </span>
+              <span class="node-text">VS Code <small class="text-accent">90%</small></span>
+            </div>
+          </div>
+
+          <!-- Arduino -->
+          <div class="spatial-node node-arduino p-60" data-category="tools" data-skill="Arduino" data-pct="60%"
+            data-cat="Tools & Hardware" data-level="Exploring"
+            data-detail="Microcontroller prototyping, circuit wiring, C++ sketches, and embedded hardware experimentation."
+            data-chips="Hardware tinkering,Exploring,Microcontrollers">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="12" r="4"></circle>
+                  <circle cx="18" cy="12" r="4"></circle>
+                  <line x1="5" y1="12" x2="7" y2="12"></line>
+                  <line x1="17" y1="12" x2="19" y2="12"></line>
+                  <line x1="18" y1="11" x2="18" y2="13"></line>
+                </svg>
+              </span>
+              <span class="node-text">Arduino <small class="text-accent">60%</small></span>
+            </div>
+          </div>
+
+          <!-- Raspberry Pi -->
+          <div class="spatial-node node-raspi p-55" data-category="tools" data-skill="Raspberry Pi" data-pct="55%"
+            data-cat="Tools & Hardware" data-level="Exploring"
+            data-detail="Single-board computer setups, Linux command-line environments, local hosting, and hardware integration."
+            data-chips="Hardware tinkering,Exploring,Linux SBC">
+            <span class="node-aura"></span>
+            <div class="node-badge">
+              <span class="node-svg-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2a2 2 0 0 0-2 2c0 .4.1.8.3 1.1C9.4 5.3 8.3 6 7.5 7c-1.3-.3-2.6.2-3.3 1.2-.7 1.1-.6 2.5.2 3.5-.6.8-1 1.7-1 2.8 0 2.2 1.4 4.1 3.5 4.8.4 1.5 1.5 2.7 3 3.3 1.6.6 3.4.3 4.7-.7 1.3 1 3.1 1.3 4.7.7 1.5-.6 2.6-1.8 3-3.3 2.1-.7 3.5-2.6 3.5-4.8 0-1-.3-2-1-2.8.8-1 .9-2.4.2-3.5-.7-1-2-1.5-3.3-1.2-.8-1-1.9-1.7-2.8-1.9.2-.3.3-.7.3-1.1a2 2 0 0 0-2-2c-.7 0-1.4.4-1.7 1-.3-.6-1-1-1.7-1z" />
+                </svg>
+              </span>
+              <span class="node-text">Raspberry Pi <small class="text-accent">55%</small></span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION: CRYPTOGRAPHIC ACCREDITATION LEDGER -->
+    <section class="section-padding credentials-section" id="credentials">
+
+      <!-- Background Screen-Bleed Watermark & Blueprint Matrix -->
+      <div class="section-backdrop-decor" aria-hidden="true">
+        <div class="backdrop-watermark-text">CREDENTIALS</div>
+        <div class="backdrop-sector-tag">// SEC.04.ACCREDITATION</div>
+        <div class="backdrop-coord-tag">AUDIT // SHA-256 // AWS // GCP // CNCF // OFFSEC</div>
+        <span class="backdrop-grid-crosshair tl">+</span>
+        <span class="backdrop-grid-crosshair tr">+</span>
+        <span class="backdrop-grid-crosshair bl">+</span>
+        <span class="backdrop-grid-crosshair br">+</span>
+      </div>
+
+      <div class="section-container">
+
+        <!-- Bespoke Cryptographic Ledger Section Header -->
+        <div class="credentials-ledger-header reveal-item">
+          <div class="header-left-block">
+            <h2 class="bespoke-section-title">CERTIFICATIONS &amp; CREDENTIALS<span class="dot-orange">.</span></h2>
+            <p class="bespoke-section-subtitle">CRYPTOGRAPHICALLY AUDITED CERTIFICATIONS IN CLOUD, KUBERNETES &amp;
+              SYSTEMS SECURITY</p>
+          </div>
+
+          <div class="cert-actions-header">
+            <div class="cert-audit-seal">
+              <i data-lucide="shield-check" class="text-accent"></i>
+              <span>SHA-256 VERIFIED</span>
+            </div>
+            <button class="btn btn-outline btn-md open-cv-trigger magnetic-target">
+              DOWNLOAD RESUME (PDF) <i data-lucide="download"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Certifications Category Filter Bar -->
+        <div class="archive-filters reveal-item" id="certFilters">
+          <button class="filter-btn cert-tab active" data-cert-cat="all">ALL CERTIFICATIONS</button>
+          <button class="filter-btn cert-tab" data-cert-cat="cloud">CLOUD &amp; DEPLOYMENTS</button>
+          <button class="filter-btn cert-tab" data-cert-cat="security">SECURITY &amp; ARCHITECTURE</button>
+          <button class="filter-btn cert-tab" data-cert-cat="special">SPECIALIZATIONS</button>
+        </div>
+
+        <!-- Scalable Certifications Modular Grid -->
+        <div class="certifications-grid reveal-item" id="certificationsGrid">
+
+          <!-- CERT: ASEAN DATA SCIENCE EXPLORERS (SAP) -->
+          <article class="cert-card glass-panel" data-cert-cat="cloud">
+            <div class="cert-header">
+              <div class="cert-issuer-badge">
+                <i data-lucide="award" class="cert-icon text-orange"></i>
+                <span class="issuer-name">SAP &amp; ASEAN FOUNDATION</span>
+              </div>
+              <span class="cert-status-badge"><i data-lucide="check-circle-2"></i> VERIFIED</span>
+            </div>
+
+            <h3 class="cert-title">ASEAN Data Science Explorers Enablement Session</h3>
+
+            <div class="cert-meta">
+              <span class="meta-badge">ID: ADSE-2026-SAP</span>
+              <span class="meta-date">ISSUED 2026 • LIFETIME</span>
+            </div>
+
+            <p class="cert-description">
+              Enablement and practical implementation in SAP Analytics Cloud for predictive data analytics and
+              enterprise app engineering via SAP Build Apps.
+            </p>
+
+            <div class="cert-footer">
+              <div class="cert-tags">
+                <span class="tech-tag">SAP Analytics Cloud</span>
+                <span class="tech-tag">SAP Build Apps</span>
+                <span class="tech-tag">Data Science</span>
+              </div>
+              <button class="cert-verify-btn magnetic-target"
+                data-cert-title="ASEAN Data Science Explorers Enablement Session" data-cert-id="ADSE-2026-SAP"
+                data-issuer="SAP &amp; ASEAN Foundation" data-hash="0x5341502d41445345"
+                data-cert-img="/assets/cert-asean-sap-2026.png" data-cert-pdf="/assets/cert-asean-sap-2026.pdf">
+                VIEW CREDENTIAL <i data-lucide="shield-check"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION: TRANSMISSION UPLINK CONSOLE -->
+    <section class="section-padding contact-section" id="contact">
+
+      <!-- Background Screen-Bleed Watermark & Blueprint Matrix -->
+      <div class="section-backdrop-decor" aria-hidden="true">
+        <div class="backdrop-watermark-text">UPLINK</div>
+        <div class="backdrop-sector-tag">// SEC.05.TRANSMISSION</div>
+        <div class="backdrop-coord-tag">ENCRYPTED TLS 1.3 // PING 18ms // DIRECT HANDSHAKE</div>
+        <span class="backdrop-grid-crosshair tl">+</span>
+        <span class="backdrop-grid-crosshair tr">+</span>
+        <span class="backdrop-grid-crosshair bl">+</span>
+        <span class="backdrop-grid-crosshair br">+</span>
+      </div>
+
+      <div class="section-container">
+        <div class="contact-grid">
+
+          <div class="contact-info-col reveal-item">
+            <h2 class="hero-title">
+              LET'S <br>
+              <span class="text-orange gradient-text">CONNECT</span><span class="dot-orange">.</span>
+            </h2>
+            <p class="contact-subtext">
+              Open to front-end internships, full-stack collaborations, and software engineering opportunities. Tell me
+              what you're building — I usually reply within a day.
+            </p>
+
+            <div class="email-box glass-panel">
+              <span class="email-label">DIRECT PROTOCOL EMAIL</span>
+              <div class="email-row">
+                <a href="mailto:bstybueno24@gmail.com" class="email-address" id="emailAddress">bstybueno24@gmail.com</a>
+                <button class="icon-btn copy-btn" id="copyEmailBtn" title="Copy Email Address">
+                  <i data-lucide="copy"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-meta">
+              <div class="meta-item"><span class="meta-key">LOCATION:</span> CALAMBA CITY, LAGUNA, PH</div>
+              <div class="meta-item"><span class="meta-key">ENCRYPTION:</span> TLS 1.3 DIRECT HANDSHAKE</div>
+            </div>
+          </div>
+
+          <div class="contact-form-col reveal-item">
+            <div class="terminal-form-card glass-panel">
+              <div class="terminal-header">
+                <div class="terminal-title">SEND TRANSMISSION</div>
+                <div class="terminal-badge-live">
+                  <span class="pulse-dot"></span>
+                  <span>TLS 1.3 SECURE</span>
+                </div>
+              </div>
+
+              <form id="contactForm" class="terminal-form">
+                <div class="form-group">
+                  <label for="inputName">NAME // CALLSIGN</label>
+                  <input type="text" id="inputName" required placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                  <label for="inputEmail">EMAIL // UPLINK ADDRESS</label>
+                  <input type="email" id="inputEmail" required placeholder="you@example.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="inputMessage">TRANSMISSION PAYLOAD</label>
+                  <textarea id="inputMessage" rows="4" required
+                    placeholder="What are we building? Describe your project, opportunity, or inquiry..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-orange btn-block glow-btn magnetic-target" id="submitBtn">
+                  SEND TRANSMISSION <i data-lucide="send"></i>
+                </button>
+              </form>
+
+              <!-- Terminal Output Box -->
+              <div class="terminal-output" id="terminalOutput">
+                <div class="t-line t-muted">&gt; Uplink initialized. Awaiting user transmission...</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="section-container footer-content">
+      <div class="footer-left">
+        <span class="brand-box sm">SE</span>
+        <span class="footer-copy">SEBASTIAN BUENO &copy; 2026. ALL RIGHTS RESERVED.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/yyytsaB" target="_blank" rel="noopener" class="footer-link">GITHUB</a>
+        <a href="https://linkedin.com/in/sebastianbueno" target="_blank" rel="noopener" class="footer-link">LINKEDIN</a>
+        <a href="mailto:bstybueno24@gmail.com" class="footer-link">EMAIL</a>
+        <a href="#hero" class="footer-link back-to-top">TOP <i data-lucide="arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
