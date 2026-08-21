@@ -1402,6 +1402,53 @@ h6 {
   margin-top: 6px;
 }
 
+/* Multi-Section Bleed Watermark Banners */
+.bleed-banner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.bleed-banner.top-right {
+  top: 15px;
+  right: -8px;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.bleed-banner.bottom-left {
+  bottom: 18px;
+  left: -8px;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.bleed-banner.top-left-banner {
+  top: 18px;
+  left: -8px;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.bleed-banner.bottom-right-banner {
+  bottom: 20px;
+  right: -8px;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.projects-section,
+.arsenal-section,
+.credentials-section,
+.contact-section {
+  position: relative;
+  overflow: hidden;
+}
+
 /* Horizontal Boundary Datum Stamp Tracks */
 .partial-bleed-horizontal {
   position: absolute;
