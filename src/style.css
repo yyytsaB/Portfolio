@@ -1402,7 +1402,7 @@ h6 {
   margin-top: 6px;
 }
 
-/* Multi-Section Bleed Watermark Banners */
+/* Multi-Section Bleed Watermark Banners - Unique Orientations & Placements */
 .bleed-banner {
   position: absolute;
   display: flex;
@@ -1410,35 +1410,77 @@ h6 {
   pointer-events: none;
   user-select: none;
   z-index: 1;
-  opacity: 0.85;
+  opacity: 0.75;
+  transition: opacity var(--transition-smooth);
 }
 
-.bleed-banner.top-right {
-  top: 15px;
-  right: -8px;
+/* Projects Section Banners */
+/* Top-Right Angled Shelf: tilted -3deg, bleeding off top-right edge */
+.bleed-banner.projects-top-right {
+  top: 8px;
+  right: -30px;
   text-align: right;
   align-items: flex-end;
+  transform: rotate(-3deg);
+  transform-origin: right top;
 }
 
-.bleed-banner.bottom-left {
-  bottom: 18px;
-  left: -8px;
+/* Bottom-Left Flat Outcrop: pinned to bottom margin, bleeding left */
+.bleed-banner.projects-bottom-left {
+  bottom: 12px;
+  left: -20px;
   text-align: left;
   align-items: flex-start;
 }
 
-.bleed-banner.top-left-banner {
-  top: 18px;
-  left: -8px;
+/* Skills / Arsenal Section Banners */
+/* Left-Flank Vertical Stagger: placed along upper-left boundary */
+.bleed-banner.arsenal-left-vertical {
+  top: 14%;
+  left: -10px;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
   text-align: left;
   align-items: flex-start;
 }
 
-.bleed-banner.bottom-right-banner {
-  bottom: 20px;
-  right: -8px;
+/* Bottom-Right Slanted Anchor: tilted +3.5deg, bleeding out bottom-right */
+.bleed-banner.arsenal-bottom-right-slant {
+  bottom: 15px;
+  right: -25px;
   text-align: right;
   align-items: flex-end;
+  transform: rotate(3.5deg);
+  transform-origin: right bottom;
+}
+
+/* Credentials Section Banner */
+/* Top-Left Subtle Cant: tilted -1.5deg at top margin away from central watermark */
+.bleed-banner.credentials-top-cant {
+  top: 12px;
+  left: 20px;
+  text-align: left;
+  align-items: flex-start;
+  transform: rotate(-1.5deg);
+}
+
+/* Contact Section Banners */
+/* Top-Left Slanted Stamp: tilted +2deg, bleeding out top-left */
+.bleed-banner.contact-top-slant {
+  top: 14px;
+  left: -15px;
+  text-align: left;
+  align-items: flex-start;
+  transform: rotate(2deg);
+}
+
+/* Right-Flank Vertical Anchor: pinned along lower-right margin */
+.bleed-banner.contact-right-vertical {
+  bottom: 18%;
+  right: -8px;
+  writing-mode: vertical-rl;
+  text-align: left;
+  align-items: flex-start;
 }
 
 .projects-section,
