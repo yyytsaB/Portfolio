@@ -1142,26 +1142,26 @@ h6 {
   position: relative;
   width: 100%;
   max-width: 1240px;
-  height: clamp(460px, 54vw, 680px);
+  height: clamp(440px, 50vw, 620px);
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1200px;
 }
 
-/* Centered Portrait with Alpha Falloff */
+/* Centered Portrait with Alpha Falloff - Layered over Headline Words */
 .portrait-emerging-wrapper {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(330px, 37vw, 490px);
+  width: clamp(340px, 38vw, 500px);
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1200px;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Portrait Card Container with Parallax 3D & Backlight Glow */
@@ -1212,11 +1212,11 @@ h6 {
   filter: grayscale(100%) contrast(130%) brightness(102%);
 }
 
-/* Staggered Kinetic Headline across the canvas */
+/* Staggered Kinetic Headline across the canvas - Layered Behind Portrait */
 .text-emerging-wrapper {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 1;
   perspective: 1000px;
   transform-style: preserve-3d;
   pointer-events: none;
@@ -1247,23 +1247,23 @@ h6 {
   white-space: nowrap;
 }
 
-/* 1. SEBASTIAN (Top Right - overlapping neck/collar area extending right) */
+/* 1. SEBASTIAN (Top Right - Overlapped by Portrait Neck/Shoulder/Jaw) */
 .hero-line-mask.hero-mask-1 {
   top: 14%;
-  left: calc(50% - 25px);
+  left: calc(50% - 60px);
 }
 
-/* 2. MIGUEL (Middle Left - ending against left torso) */
+/* 2. MIGUEL (Middle Left - Overlapped by Portrait Torso/Arm) */
 .hero-line-mask.hero-mask-2 {
-  top: 42%;
-  right: calc(50% + 20px);
+  top: 40%;
+  right: calc(50% - 40px);
   text-align: right;
 }
 
-/* 3. BUENO. (Bottom Right - starting from right torso extending right) */
+/* 3. BUENO. (Bottom Right - Starting from Lower Torso) */
 .hero-line-mask.hero-mask-3 {
-  top: 68%;
-  left: calc(50% + 40px);
+  top: 66%;
+  left: calc(50% + 45px);
 }
 
 .hero-line {
@@ -1273,17 +1273,17 @@ h6 {
   will-change: transform, opacity, filter;
 }
 
-/* Lower Content Stage */
+/* Lower Content Stage - Elevated closer to the portrait */
 .hero-content-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 20px;
+  gap: 18px;
   max-width: 680px;
   width: 100%;
   z-index: 10;
-  margin-top: 10px;
+  margin-top: -55px;
 }
 
 .hero-tagline-text {
