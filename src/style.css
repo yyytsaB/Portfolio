@@ -1134,15 +1134,15 @@ h6 {
   justify-content: center;
   position: relative;
   z-index: 2;
-  gap: 20px;
+  gap: 24px;
 }
 
 /* Upper Visual Stage containing the Centered Portrait and Surrounding Words */
 .hero-visual-stage {
   position: relative;
   width: 100%;
-  max-width: 1120px;
-  height: clamp(380px, 48vw, 540px);
+  max-width: 1240px;
+  height: clamp(460px, 54vw, 680px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1155,7 +1155,7 @@ h6 {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(270px, 32vw, 420px);
+  width: clamp(330px, 37vw, 490px);
   height: 100%;
   display: flex;
   align-items: center;
@@ -1217,56 +1217,53 @@ h6 {
   position: absolute;
   inset: 0;
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   perspective: 1000px;
   transform-style: preserve-3d;
   pointer-events: none;
 }
 
 .emerging-headline {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: clamp(3.4rem, 6.8vw, 6.4rem);
-  line-height: 0.92;
+  font-size: clamp(3.8rem, 7.8vw, 7.8rem);
+  line-height: 0.9;
   font-weight: 700;
   letter-spacing: -0.02em;
   font-family: var(--font-display);
   text-transform: uppercase;
   color: var(--text-primary);
   text-shadow: 0 8px 40px rgba(0, 0, 0, 0.9);
-  padding: clamp(10px, 2.5vw, 30px) 0;
 }
 
 .hero-line-mask {
   overflow: hidden;
-  display: flex;
+  display: block;
   perspective: 1200px;
   transform-style: preserve-3d;
-  line-height: 1;
+  line-height: 0.92;
   padding-bottom: 4px;
+  position: absolute;
+  white-space: nowrap;
 }
 
-/* 1. SEBASTIAN (Top Right) */
+/* 1. SEBASTIAN (Top Right - overlapping neck/collar area extending right) */
 .hero-line-mask.hero-mask-1 {
-  justify-content: flex-end;
-  padding-right: clamp(10px, 5vw, 50px);
+  top: 14%;
+  left: calc(50% - 25px);
 }
 
-/* 2. MIGUEL (Middle Left) */
+/* 2. MIGUEL (Middle Left - ending against left torso) */
 .hero-line-mask.hero-mask-2 {
-  justify-content: flex-start;
-  padding-left: clamp(10px, 5vw, 50px);
+  top: 42%;
+  right: calc(50% + 20px);
+  text-align: right;
 }
 
-/* 3. BUENO. (Bottom Right) */
+/* 3. BUENO. (Bottom Right - starting from right torso extending right) */
 .hero-line-mask.hero-mask-3 {
-  justify-content: flex-end;
-  padding-right: clamp(20px, 9vw, 100px);
+  top: 68%;
+  left: calc(50% + 40px);
 }
 
 .hero-line {
@@ -1282,16 +1279,16 @@ h6 {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 18px;
+  gap: 20px;
   max-width: 680px;
   width: 100%;
   z-index: 10;
-  margin-top: -10px;
+  margin-top: 10px;
 }
 
 .hero-tagline-text {
   font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
   line-height: 1.6;
   color: var(--text-secondary);
   text-align: center;
@@ -1309,20 +1306,19 @@ h6 {
   flex-wrap: wrap;
 }
 
-/* Social Media Handles Row in Hero */
+/* Social Media Handles - Bare standalone buttons (container box removed) */
 .hero-social-handles {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0 auto;
   flex-wrap: wrap;
-  background: rgba(14, 14, 20, 0.72);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 6px 10px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: transparent;
+  border: none;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .social-handle-btn {
