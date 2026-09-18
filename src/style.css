@@ -430,21 +430,6 @@ h6 {
   color: rgba(255, 255, 255, 0.2);
 }
 
-/* Arsenal Radar Command Header */
-.arsenal-command-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.header-left-block {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
 
 /* Credentials Ledger Header */
 .credentials-ledger-header {
@@ -2853,24 +2838,38 @@ h6 {
 
 .arsenal-command-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 24px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 28px;
   width: 100%;
 }
 
-.arsenal-command-header .header-left-block {
-  flex: 1;
-  min-width: 320px;
-  max-width: 560px;
+.arsenal-command-header .header-center-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.arsenal-command-header .bespoke-section-title {
+  text-align: center;
+}
+
+.arsenal-command-header .bespoke-section-subtitle {
+  text-align: center;
+  margin: 0 auto;
 }
 
 .matrix-filter-bar {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
   margin-bottom: 0;
   flex-wrap: wrap;
 }
@@ -2902,17 +2901,6 @@ h6 {
   color: #000000;
   border-color: #FFFFFF;
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
-}
-
-@media (max-width: 992px) {
-  .arsenal-command-header {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .arsenal-command-header .header-left-block {
-    max-width: 100%;
-  }
 }
 
 /* 11. GRAND UNOBSTRUCTED CELESTIAL ORBITAL RADAR ARENA (UNBOXED & OPEN) */
@@ -3406,42 +3394,87 @@ h6 {
   opacity: 1;
 }
 
-/* Sleek Telemetry Inspector HUD Dock (Positioned at Top-Right of Section Header) */
-.radar-telemetry-dock,
-.header-telemetry-hud {
-  width: 480px;
-  max-width: 48%;
-  margin-top: 0;
-  padding: 16px 20px;
-  background: rgba(14, 14, 18, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+/* ==========================================
+   DYNAMIC SKILL HOVER POP-UP MESSAGE CARD
+   ========================================== */
+.skill-popover-card {
+  position: absolute;
+  z-index: 100;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
+  background: rgba(10, 10, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88),
+              0 0 25px rgba(255, 255, 255, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -100%) scale(0.96);
+  transform-origin: center bottom;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.22s;
+}
+
+.skill-popover-card.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.skill-popover-card.position-bottom {
+  transform: translate(-50%, 0) scale(0.96);
+  transform-origin: center top;
+}
+
+.skill-popover-card.position-bottom.visible {
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Cyber pointer notch / arrow */
+.popover-notch {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(10, 10, 16, 0.94);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.skill-popover-card.position-bottom .popover-notch {
+  bottom: auto;
+  top: -6px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.popover-content {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.radar-telemetry-dock:hover,
-.header-telemetry-hud:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), 0 0 20px rgba(255, 255, 255, 0.12);
-}
-
-.dock-top-row {
+.popover-top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
+  gap: 10px;
 }
 
-.dock-icon-box {
-  width: 34px;
-  height: 34px;
+.popover-icon-box {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #FFFFFF;
   color: #000000;
@@ -3449,10 +3482,16 @@ h6 {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
 }
 
-.dock-identity-header {
+.popover-icon-box svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.popover-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -3460,95 +3499,107 @@ h6 {
   min-width: 0;
 }
 
-.dock-title-badges {
+.popover-title-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
-.dock-skill-title {
+.popover-skill-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: #FFFFFF;
   letter-spacing: 0.02em;
   line-height: 1.1;
 }
 
-.dock-role-badge {
+.popover-role-badge {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   color: var(--text-muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-.dock-proficiency-wrap {
+.popover-progress-row {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  margin-top: 3px;
 }
 
-.dock-proficiency-bar {
+.popover-progress-track {
   flex: 1;
   height: 4px;
   background: rgba(255, 255, 255, 0.12);
   border-radius: 2px;
   overflow: hidden;
-  position: relative;
 }
 
-.dock-proficiency-fill {
+.popover-progress-fill {
   height: 100%;
   background: #FFFFFF;
   border-radius: 2px;
-  box-shadow: 0 0 8px #FFFFFF, 0 0 16px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 8px #FFFFFF, 0 0 14px rgba(255, 255, 255, 0.5);
   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dock-proficiency-pct {
+.popover-progress-pct {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   color: #FFFFFF;
-  letter-spacing: 0.04em;
-  min-width: 28px;
+  min-width: 26px;
   text-align: right;
 }
 
-.dock-desc-text {
+.popover-message-text {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
   line-height: 1.45;
   margin: 0;
+  border-left: 2px solid var(--border-orange);
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
-.dock-chips {
+.popover-bottom-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
 }
 
-.dock-chips .tech-chip {
+.popover-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.popover-chips .tech-chip {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary);
 }
 
-.dock-archive-btn {
+.popover-archive-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   padding: 4px 8px;
   border: 1px solid #FFFFFF;
@@ -3560,20 +3611,12 @@ h6 {
   white-space: nowrap;
 }
 
-.dock-archive-btn:hover {
+.popover-archive-btn:hover {
   background: #FFFFFF;
   color: #000000;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
 }
 
-@media (max-width: 992px) {
-
-  .header-telemetry-hud,
-  .radar-telemetry-dock {
-    width: 100%;
-    max-width: 100%;
-  }
-}
 
 /* ==========================================
    12. REWORKED CERTIFICATIONS & ACCREDITATIONS
@@ -4389,19 +4432,9 @@ h6 {
     height: 13px;
   }
 
-  .radar-telemetry-dock {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 14px 18px;
-  }
-
-  .dock-right {
-    justify-content: flex-end;
-  }
-
-  .dock-desc-text {
-    max-width: 100%;
+  .skill-popover-card {
+    width: 290px;
+    padding: 12px 14px;
   }
 }
 

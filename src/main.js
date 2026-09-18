@@ -161,14 +161,16 @@ function initOrbitalRadar() {
   const core = document.querySelector('.central-core-node');
   const svg = document.getElementById('radarSvg');
   const nodes = document.querySelectorAll('.spatial-node');
-  const holoTitle = document.getElementById('holoTitle');
-  const dockRoleBadge = document.getElementById('dockRoleBadge');
-  const dockProficiencyFill = document.getElementById('dockProficiencyFill');
-  const dockProficiencyPct = document.getElementById('dockProficiencyPct');
-  const holoDetail = document.getElementById('holoDetail');
-  const dockIconWrap = document.getElementById('dockIconWrap');
-  const dockChipList = document.getElementById('dockChipList');
-  const dockArchiveBtn = document.getElementById('dockArchiveBtn');
+  const popover = document.getElementById('skillPopoverCard');
+  const popoverNotch = document.getElementById('popoverNotch');
+  const popoverTitle = document.getElementById('popoverTitle');
+  const popoverRoleBadge = document.getElementById('popoverRoleBadge');
+  const popoverProficiencyFill = document.getElementById('popoverProficiencyFill');
+  const popoverProficiencyPct = document.getElementById('popoverProficiencyPct');
+  const popoverDetail = document.getElementById('popoverDetail');
+  const popoverIconWrap = document.getElementById('popoverIconWrap');
+  const popoverChipList = document.getElementById('popoverChipList');
+  const popoverArchiveBtn = document.getElementById('popoverArchiveBtn');
   const filterTabs = document.querySelectorAll('#arsenalFilters .matrix-tab');
   const laserBeams = document.querySelectorAll('.laser-beam');
   const rings = document.querySelectorAll('.orbit-ring');
@@ -389,39 +391,17 @@ function initOrbitalRadar() {
     });
   }
 
-  function resetDockToIdle() {
-    nodes.forEach(n => n.classList.remove('active'));
-    laserBeams.forEach(b => {
-      b.classList.remove('active-beam');
-      b.classList.remove('highlighted');
-    });
+  let activeNode = null;
+  let popoverCloseTimer = null;
 
-    if (holoTitle) holoTitle.textContent = 'RADAR TELEMETRY';
-    if (dockRoleBadge) dockRoleBadge.textContent = 'HOVER TO INSPECT';
-    if (dockProficiencyFill) {
-      gsap.to(dockProficiencyFill, { width: '0%', duration: 0.25, ease: 'power2.out' });
-    }
-    if (dockProficiencyPct) dockProficiencyPct.textContent = '--%';
-    if (holoDetail) holoDetail.textContent = 'Hover or select any node in the orbital constellation to inspect proficiency rating, domain mastery, and verified project integrations.';
-    if (dockIconWrap) {
-      dockIconWrap.innerHTML = '<i data-lucide="crosshair" class="text-orange"></i>';
-      initIcons();
-    }
-    if (dockChipList) {
-      dockChipList.innerHTML = '<span class="tech-chip">23 Skills</span><span class="tech-chip">4 Quadrants</span><span class="tech-chip">Interactive HUD</span>';
-    }
-    if (dockArchiveBtn) {
-      dockArchiveBtn.setAttribute('data-skill-query', '');
-    }
-    syncRadarGeometry();
-  }
+  function showPopoverForNode(node) {
+    if (!node || !popover || !stage) return;
+    clearTimeout(popoverCloseTimer);
+    activeNode = node;
 
-  function updateDockWithNode(node) {
-    if (!node) return;
     const skill = node.getAttribute('data-skill') || '';
     const pct = node.getAttribute('data-pct') || '';
     const role = node.getAttribute('data-role') || node.getAttribute('data-cat') || '';
-    const level = node.getAttribute('data-level') || 'LEVEL 5';
     const detail = node.getAttribute('data-detail') || '';
     const chips = (node.getAttribute('data-chips') || '').split(',').filter(Boolean);
 
@@ -429,32 +409,32 @@ function initOrbitalRadar() {
     nodes.forEach(n => n.classList.remove('active'));
     node.classList.add('active');
 
-    if (holoTitle) holoTitle.textContent = skill;
-    if (dockRoleBadge) dockRoleBadge.textContent = role.toUpperCase();
-    if (dockProficiencyFill) {
-      gsap.to(dockProficiencyFill, {
+    if (popoverTitle) popoverTitle.textContent = skill;
+    if (popoverRoleBadge) popoverRoleBadge.textContent = role.toUpperCase();
+    if (popoverProficiencyFill) {
+      gsap.to(popoverProficiencyFill, {
         width: pct,
         duration: 0.35,
         ease: 'power2.out'
       });
     }
-    if (dockProficiencyPct) dockProficiencyPct.textContent = pct;
-    if (holoDetail) holoDetail.textContent = detail;
+    if (popoverProficiencyPct) popoverProficiencyPct.textContent = pct;
+    if (popoverDetail) popoverDetail.textContent = detail;
 
-    // Clone SVG icon into telemetry dock
+    // Clone SVG icon into popover
     const svgWrap = node.querySelector('.node-svg-wrap');
-    if (dockIconWrap && svgWrap) {
-      dockIconWrap.innerHTML = svgWrap.innerHTML;
+    if (popoverIconWrap && svgWrap) {
+      popoverIconWrap.innerHTML = svgWrap.innerHTML;
     }
 
     // Render dynamic capability tags
-    if (dockChipList) {
-      dockChipList.innerHTML = chips.map(c => `<span class="tech-chip">${c.trim()}</span>`).join('');
+    if (popoverChipList) {
+      popoverChipList.innerHTML = chips.map(c => `<span class="tech-chip">${c.trim()}</span>`).join('');
     }
 
     // Update query for repo filter
-    if (dockArchiveBtn) {
-      dockArchiveBtn.setAttribute('data-skill-query', skill.toLowerCase());
+    if (popoverArchiveBtn) {
+      popoverArchiveBtn.setAttribute('data-skill-query', skill.toLowerCase());
     }
 
     // Highlight matching laser beam
@@ -464,25 +444,115 @@ function initOrbitalRadar() {
       b.classList.toggle('highlighted', isTarget);
     });
 
+    // Calculate position relative to stage
+    const stageRect = stage.getBoundingClientRect();
+    const nodeRect = node.getBoundingClientRect();
+    const nodeCenterX = nodeRect.left + nodeRect.width / 2 - stageRect.left;
+    const nodeCenterY = nodeRect.top + nodeRect.height / 2 - stageRect.top;
+
+    // If node is in upper 26% of stage (< 175px from top), place popover below node
+    const isTopEdge = (nodeRect.top - stageRect.top) < 175;
+    popover.classList.toggle('position-bottom', isTopEdge);
+
+    // Clamp horizontal position so popover never clips past stage edges
+    const popoverWidth = Math.min(320, stageRect.width - 24);
+    const halfWidth = popoverWidth / 2;
+    const minX = halfWidth + 8;
+    const maxX = stageRect.width - halfWidth - 8;
+    const clampedX = Math.max(minX, Math.min(maxX, nodeCenterX));
+
+    // Shift notch dynamically to point to nodeCenterX
+    const notchOffset = nodeCenterX - clampedX;
+    if (popoverNotch) {
+      popoverNotch.style.left = `calc(50% + ${notchOffset}px)`;
+    }
+
+    popover.style.left = `${clampedX}px`;
+    if (isTopEdge) {
+      popover.style.top = `${nodeCenterY + nodeRect.height / 2 + 12}px`;
+    } else {
+      popover.style.top = `${nodeCenterY - nodeRect.height / 2 - 12}px`;
+    }
+
+    popover.classList.add('visible');
+    popover.setAttribute('aria-hidden', 'false');
     syncRadarGeometry();
   }
+
+  function hidePopover() {
+    clearTimeout(popoverCloseTimer);
+    popoverCloseTimer = setTimeout(() => {
+      if (popover) {
+        popover.classList.remove('visible');
+        popover.setAttribute('aria-hidden', 'true');
+      }
+      nodes.forEach(n => n.classList.remove('active'));
+      laserBeams.forEach(b => {
+        b.classList.remove('active-beam');
+        b.classList.remove('highlighted');
+      });
+      activeNode = null;
+      syncRadarGeometry();
+    }, 180);
+  }
+
+  // Allow interacting with the popover (e.g. clicking FILTER REPOS) without closing
+  popover?.addEventListener('mouseenter', () => {
+    clearTimeout(popoverCloseTimer);
+  });
+  popover?.addEventListener('mouseleave', () => {
+    hidePopover();
+  });
 
   // Hover & Click Inspector Telemetry Updates
   nodes.forEach(node => {
     node.addEventListener('mouseenter', () => {
-      updateDockWithNode(node);
+      showPopoverForNode(node);
       soundFx.playBeep(860, 0.025);
     });
 
-    node.addEventListener('click', () => {
-      updateDockWithNode(node);
+    node.addEventListener('mouseleave', () => {
+      hidePopover();
+    });
+
+    node.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPopoverForNode(node);
       soundFx.playClick();
     });
   });
 
+  // Click outside or Escape key closes popover
+  document.addEventListener('click', (e) => {
+    if (popover && popover.classList.contains('visible') && !popover.contains(e.target) && !Array.from(nodes).some(n => n.contains(e.target))) {
+      popover.classList.remove('visible');
+      popover.setAttribute('aria-hidden', 'true');
+      nodes.forEach(n => n.classList.remove('active'));
+      laserBeams.forEach(b => {
+        b.classList.remove('active-beam');
+        b.classList.remove('highlighted');
+      });
+      activeNode = null;
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && popover && popover.classList.contains('visible')) {
+      popover.classList.remove('visible');
+      popover.setAttribute('aria-hidden', 'true');
+      nodes.forEach(n => n.classList.remove('active'));
+      laserBeams.forEach(b => {
+        b.classList.remove('active-beam');
+        b.classList.remove('highlighted');
+      });
+      activeNode = null;
+    }
+  });
+
   // Filter Repos Button Action (Connects to Project Archive!)
-  dockArchiveBtn?.addEventListener('click', () => {
-    const query = dockArchiveBtn.getAttribute('data-skill-query') || '';
+  popoverArchiveBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const query = popoverArchiveBtn.getAttribute('data-skill-query') || '';
     const projectsSec = document.getElementById('projects');
     const searchInput = document.getElementById('archiveSearchInput');
 
@@ -518,21 +588,24 @@ function initOrbitalRadar() {
       tab.classList.add('active');
       soundFx.playClick();
 
+      // Close open popover when changing category filter
+      if (popover && popover.classList.contains('visible')) {
+        popover.classList.remove('visible');
+        popover.setAttribute('aria-hidden', 'true');
+        activeNode = null;
+      }
+
       const targetCategory = tab.getAttribute('data-category') || 'all';
       playRadialBloomSequence(targetCategory);
     });
   });
 
-  // ScrollTrigger to trigger radial bloom and dock HUD when section comes into view
+  // ScrollTrigger to trigger radial bloom when section comes into view
   if (stage) {
-    const dockHud = document.getElementById('hologramHud');
     // Initial hidden state for scroll trigger
     gsap.set(core, { scale: 0, opacity: 0 });
     gsap.set(nodes, { scale: 0, opacity: 0, pointerEvents: 'none' });
     laserBeams.forEach(b => b.style.opacity = '0');
-    if (dockHud) {
-      gsap.set(dockHud, { opacity: 0, x: 40, filter: 'blur(8px)' });
-    }
 
     ScrollTrigger.create({
       trigger: stage,
@@ -541,17 +614,6 @@ function initOrbitalRadar() {
       onEnter: () => {
         hasAnimatedIn = true;
         playRadialBloomSequence('all', true);
-
-        if (dockHud) {
-          gsap.to(dockHud, {
-            opacity: 1,
-            x: 0,
-            filter: 'blur(0px)',
-            duration: 0.9,
-            ease: 'power3.out',
-            clearProps: 'filter'
-          });
-        }
       }
     });
 
@@ -562,16 +624,6 @@ function initOrbitalRadar() {
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           hasAnimatedIn = true;
           playRadialBloomSequence('all', true);
-          if (dockHud) {
-            gsap.to(dockHud, {
-              opacity: 1,
-              x: 0,
-              filter: 'blur(0px)',
-              duration: 0.9,
-              ease: 'power3.out',
-              clearProps: 'filter'
-            });
-          }
         }
       }
     }, 400);

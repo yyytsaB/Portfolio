@@ -998,12 +998,11 @@ Tools &amp; DB    : Git, GitHub, VS Code, localStorage, PostgreSQL
 
       <div class="section-container">
 
-        <!-- Bespoke Radar Command Center Header (Two-Column Layout: Left Title & Tabs, Right Description HUD) -->
+        <!-- Bespoke Radar Command Center Header (Centered) -->
         <div class="arsenal-command-header reveal-item">
-          <div class="header-left-block">
+          <div class="header-center-block">
             <h2 class="bespoke-section-title">SKILLS &amp; TECHNOLOGIES<span class="dot-orange">.</span></h2>
-            <p class="bespoke-section-subtitle">INTERACTIVE ORBITAL MAPPING CATEGORIZED BY MASTERY AND PRODUCTION DOMAIN
-            </p>
+            <p class="bespoke-section-subtitle">INTERACTIVE ORBITAL MAPPING CATEGORIZED BY MASTERY AND PRODUCTION DOMAIN</p>
 
             <!-- Filter Category Tabs: All, Languages, Frontend, Backend & Data, Tools & Hardware -->
             <div class="matrix-filter-bar" id="arsenalFilters">
@@ -1024,45 +1023,44 @@ Tools &amp; DB    : Git, GitHub, VS Code, localStorage, PostgreSQL
               </button>
             </div>
           </div>
-
-          <!-- Top-Right Telemetry & Language Description Box -->
-          <div class="radar-telemetry-dock glass-panel header-telemetry-hud" id="hologramHud">
-            <div class="dock-top-row">
-              <div class="dock-icon-box" id="dockIconWrap">
-                <i data-lucide="crosshair" class="text-orange"></i>
-              </div>
-              <div class="dock-identity-header">
-                <div class="dock-title-badges">
-                  <span class="dock-skill-title" id="holoTitle">RADAR TELEMETRY</span>
-                  <span class="dock-role-badge" id="dockRoleBadge">HOVER TO INSPECT</span>
-                </div>
-                <div class="dock-proficiency-wrap">
-                  <div class="dock-proficiency-bar">
-                    <div class="dock-proficiency-fill" id="dockProficiencyFill" style="width: 0%;"></div>
-                  </div>
-                  <span class="dock-proficiency-pct" id="dockProficiencyPct">--%</span>
-                </div>
-              </div>
-              <button class="btn btn-outline btn-xs dock-archive-btn" id="dockArchiveBtn" data-skill-query=""
-                title="Filter Project Archive">
-                <span>FILTER REPOS</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-
-            <p class="dock-desc-text" id="holoDetail">Hover or select any node in the orbital constellation to inspect
-              proficiency rating, domain mastery, and verified project integrations.</p>
-
-            <div class="dock-chips" id="dockChipList">
-              <span class="tech-chip">23 Skills</span>
-              <span class="tech-chip">4 Quadrants</span>
-              <span class="tech-chip">Interactive HUD</span>
-            </div>
-          </div>
         </div>
 
         <!-- Grand Unobstructed Spatial Radar Arena -->
         <div class="orbital-radar-stage reveal-item" id="orbitalRadarStage">
+
+          <!-- Dynamic Floating Pop-up Message Card for Hovered Skill Pills -->
+          <div class="skill-popover-card glass-panel" id="skillPopoverCard" role="tooltip" aria-hidden="true">
+            <div class="popover-notch" id="popoverNotch"></div>
+            <div class="popover-content">
+              <div class="popover-top-bar">
+                <div class="popover-icon-box" id="popoverIconWrap">
+                  <i data-lucide="crosshair" class="text-orange"></i>
+                </div>
+                <div class="popover-meta">
+                  <div class="popover-title-row">
+                    <span class="popover-skill-title" id="popoverTitle">SKILL</span>
+                    <span class="popover-role-badge" id="popoverRoleBadge">CATEGORY</span>
+                  </div>
+                  <div class="popover-progress-row">
+                    <div class="popover-progress-track">
+                      <div class="popover-progress-fill" id="popoverProficiencyFill" style="width: 0%;"></div>
+                    </div>
+                    <span class="popover-progress-pct" id="popoverProficiencyPct">--%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="popover-message-text" id="popoverDetail">Hover or select any node to inspect proficiency rating, domain mastery, and verified project integrations.</p>
+              <div class="popover-bottom-row">
+                <div class="popover-chips" id="popoverChipList">
+                  <!-- Dynamic capability chips rendered here -->
+                </div>
+                <button class="btn btn-outline btn-xs popover-archive-btn" id="popoverArchiveBtn" data-skill-query="" title="Filter Project Archive">
+                  <span>FILTER REPOS</span>
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <!-- High-Precision Dynamic SVG Radar Overlay & Vector Constellation -->
           <svg class="constellation-svg" id="radarSvg">
