@@ -1250,13 +1250,13 @@ h6 {
 /* 1. SEBASTIAN (Top Right - Overlapped by Portrait Neck/Shoulder/Jaw) */
 .hero-line-mask.hero-mask-1 {
   top: 14%;
-  left: calc(50% - 60px);
+  left: calc(53% - 60px);
 }
 
 /* 2. MIGUEL (Middle Left - Overlapped by Portrait Torso/Arm) */
 .hero-line-mask.hero-mask-2 {
   top: 40%;
-  right: calc(50% - 40px);
+  right: calc(59% - 40px);
   text-align: right;
 }
 
@@ -1516,7 +1516,8 @@ h6 {
   background: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.025) 0%, transparent 65%);
 }
 
-.skills-section {
+.skills-section,
+.arsenal-section {
   position: relative;
   z-index: 2;
   background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
@@ -4461,18 +4462,19 @@ h6 {
 }
 
 @keyframes terminalCursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
-/* Section 3D Depth Transitions */
-#mainContent {
-  perspective: 1200px;
-  transform-style: preserve-3d;
-}
-
-#mainContent > section {
-  transform-style: preserve-3d;
+/* Section Scroll Transitions */
+#mainContent>section {
   will-change: transform, opacity;
 }
 
@@ -4504,9 +4506,20 @@ h6 {
 }
 
 @keyframes auraPulseBloom {
-  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.45; }
-  50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.15; }
-  100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0.15;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
 }
 
 /* Circuit Conduit Active Node Border Glow Flash */
@@ -4539,6 +4552,7 @@ h6 {
 
 /* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -4546,6 +4560,7 @@ h6 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   .ambient-particles,
   .laser-scanner,
   .radar-sweep-group {

@@ -2268,7 +2268,7 @@ function initFooterReveal() {
 }
 
 // ==========================================
-// 24. SECTION 3D Z-DEPTH SCROLL TRANSITIONS
+// 24. SECTION SCROLL RECEDING TRANSITIONS
 // ==========================================
 function initSectionDepthTransitions() {
   ScrollTrigger.matchMedia({
@@ -2280,12 +2280,13 @@ function initSectionDepthTransitions() {
       sections.forEach((sec, idx) => {
         if (idx < sections.length - 1) {
           gsap.to(sec, {
-            z: -30,
-            opacity: 0.88,
+            scale: 0.98,
+            opacity: 0.9,
+            transformOrigin: 'center top',
             ease: 'power1.inOut',
             scrollTrigger: {
               trigger: sec,
-              start: 'bottom 85%',
+              start: 'bottom 40%',
               end: 'bottom top',
               scrub: 0.6
             }
