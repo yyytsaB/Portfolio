@@ -1884,15 +1884,15 @@ function initScrollParallax() {
         }
       });
 
-      // 3. Partial-Bleed Sidebar Tracks Vertical Differential Parallax
+      // 3. Partial-Bleed Sidebar Tracks Vertical Differential Parallax (Centered around -50%)
       const leftBleeds = document.querySelectorAll('.partial-bleed-sidebar.left-bleed');
       leftBleeds.forEach(el => {
         const section = el.closest('section') || el.parentElement;
         if (section) {
           gsap.fromTo(el,
-            { yPercent: 10 },
+            { yPercent: -56 },
             {
-              yPercent: -10,
+              yPercent: -44,
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
@@ -1910,9 +1910,9 @@ function initScrollParallax() {
         const section = el.closest('section') || el.parentElement;
         if (section) {
           gsap.fromTo(el,
-            { yPercent: -10 },
+            { yPercent: -44 },
             {
-              yPercent: 10,
+              yPercent: -56,
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
