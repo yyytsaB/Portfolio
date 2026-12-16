@@ -105,7 +105,7 @@ export const projects = [
 
   /* ---- Index only ---- */
   {
-    id: 'handson',
+    id: 'monkeysign',
     title: 'MonkeySign',
     date: '2026-11',
     type: 'Web app, class project',

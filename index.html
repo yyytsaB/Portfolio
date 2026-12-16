@@ -343,7 +343,8 @@
     <div class="cmd-panel">
       <div class="cmd-input-row">
         <i data-lucide="search"></i>
-        <input type="text" id="cmdInput" placeholder="Jump to..." autocomplete="off" aria-controls="cmdList">
+        <input type="text" id="cmdInput" placeholder="Jump to..., or type > for a terminal" autocomplete="off"
+          spellcheck="false" aria-controls="cmdList" aria-describedby="cmdHint">
         <kbd>Esc</kbd>
       </div>
       <ul class="cmd-list" id="cmdList" role="listbox">
@@ -357,7 +358,11 @@
         <li role="option" data-target="#contact"><i data-lucide="send"></i>Contact</li>
         <li role="option" data-action="cv"><i data-lucide="file-text"></i>Résumé</li>
         <li role="option" data-action="email"><i data-lucide="copy"></i>Copy email address</li>
+        <li role="option" data-action="terminal"><i data-lucide="terminal"></i>Open terminal</li>
       </ul>
+      <div class="cmd-term" id="cmdTerm" role="log" aria-live="polite" aria-label="Terminal output" hidden></div>
+      <p class="cmd-foot" id="cmdHint"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span><span><kbd>Enter</kbd>
+          run</span><span><kbd>&gt;</kbd> terminal</span></p>
     </div>
   </div>
 

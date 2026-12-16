@@ -2112,6 +2112,60 @@ kbd {
   display: none;
 }
 
+/* Terminal mode */
+.cmd.is-term .cmd-input-row input {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.cmd-term {
+  height: min(360px, 50dvh);
+  padding: 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-2);
+}
+
+.cmd-term .is-cmd {
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.cmd-term .is-cmd:first-child {
+  margin-top: 0;
+}
+
+.cmd-term .is-muted {
+  color: var(--text-3);
+}
+
+.cmd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.cmd-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cmd-foot kbd {
+  min-width: 18px;
+  height: 18px;
+  font-size: 0.625rem;
+}
+
 /* Toast */
 .toast {
   position: fixed;

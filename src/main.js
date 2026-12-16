@@ -23,6 +23,7 @@ import {
   List,
   Search,
   Send,
+  Terminal,
   User,
   Waypoints,
   Wrench,
@@ -52,7 +53,7 @@ function renderIcons() {
   createIcons({
     icons: {
       ArrowDownRight, ArrowUp, ArrowUpRight, Award, Copy, Download, FileText,
-      House, Layers, List, Search, Send, User, Waypoints, Wrench, X,
+      House, Layers, List, Search, Send, Terminal, User, Waypoints, Wrench, X,
     },
   });
 }
@@ -1124,10 +1125,11 @@ function highlight(i) {
   options[paletteIndex].scrollIntoView({ block: 'nearest' });
 }
 
-function openPalette() {
+function openPalette(mode = 'nav') {
   const input = $('#cmdInput');
-  input.value = '';
+  input.value = mode === 'terminal' ? '> ' : '';
   $$('#cmdList li').forEach((li) => (li.hidden = false));
+  setTerminal(mode === 'terminal');
   openOverlay($('#cmdPalette'));
   highlight(0);
 }
@@ -1138,19 +1140,161 @@ function runOption(li) {
   if (li.dataset.target) scrollToTarget(li.dataset.target);
   else if (li.dataset.action === 'cv') openOverlay($('#cvModal'));
   else if (li.dataset.action === 'email') copyEmail();
+  else if (li.dataset.action === 'terminal') openPalette('terminal');
+}
+
+/* --------------------------------------------------------------------------
+   TERMINAL MODE (type ">" in the palette)
+   A tiny shell over content.js: ls, stack, open, whoami, contact, map.
+   -------------------------------------------------------------------------- */
+const term = { on: false, history: [], cursor: 0, booted: false };
+
+function setTerminal(on) {
+  term.on = on;
+  $('#cmdPalette').classList.toggle('is-term', on);
+  $('#cmdList').hidden = on;
+  $('#cmdTerm').hidden = !on;
+  if (on && !term.booted) {
+    term.booted = true;
+    print([`bueno.sh: ${projects.length} projects loaded. Type help.`], 'is-muted');
+  }
+}
+
+function print(lines, cls = '') {
+  const out = $('#cmdTerm');
+  lines.forEach((line) => {
+    const p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = line;
+    out.append(p);
+  });
+  while (out.childElementCount > 80) out.firstElementChild.remove();
+  out.scrollTop = out.scrollHeight;
+}
+
+function findProject(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return null;
+  return (
+    projects.find((p) => p.id === q) ||
+    projects.find((p) => p.title.toLowerCase() === q) ||
+    projects.find((p) => p.id.startsWith(q) || p.title.toLowerCase().startsWith(q)) ||
+    projects.find((p) => p.title.toLowerCase().includes(q))
+  );
+}
+
+const COMMANDS = {
+  help: () => [
+    'ls                 list every project',
+    'stack <project>    what a project runs on',
+    'open <project>     open its live site or source',
+    'whoami             the short version',
+    'contact            copy my email address',
+    'map                jump to the system map',
+    'clear              clear the screen',
+    'exit               back to quick navigation',
+  ],
+  ls: () =>
+    [...projects]
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .map((p) => `${p.date}  ${p.id.padEnd(15)}${p.title}`),
+  stack: (arg) => {
+    const p = findProject(arg);
+    if (!p) return [arg ? `stack: no project matches "${arg}". Try ls.` : 'usage: stack <project>'];
+    return [`${p.title}: ${p.stack.join(', ')}`];
+  },
+  open: (arg) => {
+    const p = findProject(arg);
+    if (!p) return [arg ? `open: no project matches "${arg}". Try ls.` : 'usage: open <project>'];
+    const url = projectLink(p);
+    if (!url) return [`${p.title} has no public link. ${p.note || ''}`.trim()];
+    window.open(url, '_blank', 'noopener');
+    return [`opening ${url}`];
+  },
+  whoami: () => [
+    'Sebastian Miguel Bueno',
+    'Computer Science student at Batangas State University, from Calamba, Laguna.',
+    'Builds web apps, games and Android tools. Open to internships.',
+  ],
+  contact: () => {
+    copyEmail();
+    return [`${links.email} (copied)`];
+  },
+  map: () => {
+    closeOverlay(true);
+    scrollToTarget('#system');
+    return [];
+  },
+  clear: () => {
+    $('#cmdTerm').textContent = '';
+    return [];
+  },
+  exit: () => {
+    $('#cmdInput').value = '';
+    setTerminal(false);
+    highlight(0);
+    return [];
+  },
+  sudo: () => ['Permission denied. Asking nicely works better: contact'],
+};
+
+function runCommand(raw) {
+  const line = raw.replace(/^>\s*/, '').trim();
+  if (!line) return;
+  term.history.push(line);
+  term.cursor = term.history.length;
+  print([`> ${line}`], 'is-cmd');
+  const [name, ...rest] = line.split(/\s+/);
+  const fn = Object.hasOwn(COMMANDS, name.toLowerCase()) ? COMMANDS[name.toLowerCase()] : null;
+  const output = fn ? fn(rest.join(' ')) : [`${name}: command not found. Type help.`];
+  if (output.length) print(output);
+  if (term.on) $('#cmdInput').value = '> ';
+}
+
+function completeCommand(input) {
+  const arg = /^>\s*(stack|open)\s+(\S*)$/i.exec(input.value);
+  if (arg) {
+    const p = findProject(arg[2]);
+    if (p) input.value = `> ${arg[1].toLowerCase()} ${p.id}`;
+    return;
+  }
+  const cmd = /^>\s*(\w+)$/.exec(input.value);
+  if (cmd) {
+    const hit = Object.keys(COMMANDS).find((k) => k.startsWith(cmd[1].toLowerCase()));
+    if (hit) input.value = `> ${hit} `;
+  }
 }
 
 function initPalette() {
   const input = $('#cmdInput');
-  $('#cmdOpenBtn').addEventListener('click', openPalette);
+  $('#cmdOpenBtn').addEventListener('click', () => openPalette());
 
   input.addEventListener('input', () => {
+    if (input.value.startsWith('>') !== term.on) setTerminal(input.value.startsWith('>'));
+    if (term.on) return;
     const q = input.value.trim().toLowerCase();
     $$('#cmdList li').forEach((li) => (li.hidden = q && !li.textContent.toLowerCase().includes(q)));
     highlight(0);
   });
 
   input.addEventListener('keydown', (e) => {
+    if (term.on) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runCommand(input.value);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!term.history.length) return;
+        const delta = e.key === 'ArrowUp' ? -1 : 1;
+        term.cursor = Math.max(0, Math.min(term.history.length, term.cursor + delta));
+        input.value = `> ${term.history[term.cursor] ?? ''}`;
+      } else if (e.key === 'Tab' && !e.shiftKey && input.value.trim().length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        completeCommand(input);
+      }
+      return;
+    }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       highlight(paletteIndex + 1);
