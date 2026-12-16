@@ -93,7 +93,7 @@ export const projects = [
     featured: true,
     title: 'DATRACK',
     date: '2026-08',
-    type: 'Android app, v1.4.0',
+    type: 'Android app, v1.4.0 in Dec 2026',
     role: 'Solo',
     caseStudy: '/work/datrack/',
     tagline: 'Tells you whether your prepaid mobile data will last until the promo expires, or how early it runs out.',
