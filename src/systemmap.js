@@ -283,6 +283,7 @@ export function initSystemMap({ canvas, labelsEl, graph, reduceMotion = false, o
     measureLabels();
     shared.uScale.value = camera.position.z / PIXEL;
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(); // label projection runs before the first render
     invalidate();
   }
 

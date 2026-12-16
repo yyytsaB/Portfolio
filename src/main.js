@@ -972,6 +972,13 @@ function initNav() {
     end: 'bottom 45%',
     onToggle: (self) => self.isActive && setActive('hero'),
   });
+  // The system map is part of the work, so "Work" stays lit across it
+  ScrollTrigger.create({
+    trigger: '#system',
+    start: 'top 45%',
+    end: 'bottom 45%',
+    onToggle: (self) => self.isActive && setActive('projects'),
+  });
   window.addEventListener('resize', () => moveGlider($('.nav-link.is-active')));
 
   // Scroll progress line

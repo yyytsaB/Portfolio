@@ -198,7 +198,7 @@ export const projects = [
     date: '2026-08',
     type: 'Website',
     role: 'Solo',
-    tagline: 'Vanilla JavaScript, GSAP scroll work and a WebGL dither background.',
+    tagline: 'Vanilla JavaScript, GSAP scroll work, a WebGL dither background and a dithered map of every project and its stack.',
     stack: ['JavaScript', 'GSAP', 'Three.js', 'Vite'],
     links: { source: 'https://github.com/yyytsaB/Portfolio' },
     images: [],
