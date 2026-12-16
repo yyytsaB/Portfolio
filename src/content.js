@@ -58,7 +58,7 @@ export const projects = [
     role: 'LEVEL UP 3.0, team of 3',
     tagline: 'A co-op party game about keeping the barangay running, for 2 to 5 players over LAN.',
     description:
-      'Everyone plays a barangay role, from Captain to Tanod, and races through fiesta, Christmas and community-project tasks. Shared and duo tasks need teamwork, while greedy side jobs pay you and quietly cost the team. Built in Godot for the LEVEL UP 3.0 game dev competition. A separate experimental build, the Living Plaza, turns the task board into a walkable 2.5D plaza where players see each other move and emote in sync over ENet.',
+      'Everyone plays a barangay role, from Captain to Tanod, and works through fiesta, Christmas and community-project tasks to hit a team goal each day, over three, five or seven days by difficulty. Shared and duo tasks need teamwork, greedy side jobs pay you and quietly cost the team unless someone stops them, and sudden events (a flood, a heat wave, a power outage, an earthquake drill) shake up the day for everyone. Players join with a LAN lobby code and have 30 seconds to rejoin if they drop. Built in Godot for the LEVEL UP 3.0 game dev competition. A separate experimental build, the Living Plaza, turns the task board into a walkable 2.5D plaza where players see each other move and emote in sync over ENet.',
     stack: ['Godot 4', 'GDScript', 'ENet multiplayer', 'Pixel art'],
     links: {},
     note: 'Source code is private.',
