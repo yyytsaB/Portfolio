@@ -33,7 +33,7 @@ export const projects = [
     title: 'Project A.R.E.S.',
     date: '2026-11',
     type: 'Web app',
-    role: 'NASA Space Apps, team of 3',
+    role: 'NASA Space Apps, team of 6',
     caseStudy: '/work/ares/',
     tagline: 'A workout coach for astronauts on long missions, built for NASA Space Apps 2026.',
     description:
