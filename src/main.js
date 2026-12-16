@@ -1121,14 +1121,26 @@ function visibleOptions() {
   return $$('#cmdList li').filter((li) => !li.hidden);
 }
 
+// The input is a combobox over the destination list; with nothing matching it has nothing to point at
+function syncCombobox() {
+  const input = $('#cmdInput');
+  const open = !term.on && visibleOptions().length > 0;
+  input.setAttribute('aria-expanded', String(open));
+  if (!open) input.removeAttribute('aria-activedescendant');
+}
+
 function highlight(i) {
   const options = visibleOptions();
+  syncCombobox();
   if (!options.length) return;
   paletteIndex = (i + options.length) % options.length;
-  options.forEach((o, n) => {
-    o.classList.toggle('is-active', n === paletteIndex);
-    o.setAttribute('aria-selected', String(n === paletteIndex));
+  $$('#cmdList li').forEach((o) => {
+    const on = o === options[paletteIndex];
+    o.classList.toggle('is-active', on);
+    o.setAttribute('aria-selected', String(on));
   });
+  // Focus stays in the input; the active option is announced through it
+  $('#cmdInput').setAttribute('aria-activedescendant', options[paletteIndex].id);
   options[paletteIndex].scrollIntoView({ block: 'nearest' });
 }
 
@@ -1161,6 +1173,7 @@ function setTerminal(on) {
   $('#cmdPalette').classList.toggle('is-term', on);
   $('#cmdList').hidden = on;
   $('#cmdTerm').hidden = !on;
+  syncCombobox();
   if (on && !term.booted) {
     term.booted = true;
     print([`bueno.sh: ${projects.length} projects loaded. Type help.`], 'is-muted');
@@ -1314,7 +1327,8 @@ function initPalette() {
     }
   });
 
-  $$('#cmdList li').forEach((li) => {
+  $$('#cmdList li').forEach((li, i) => {
+    li.id = `cmdOption${i}`;
     li.addEventListener('click', () => runOption(li));
     li.addEventListener('mousemove', () => highlight(visibleOptions().indexOf(li)));
   });

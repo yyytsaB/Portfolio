@@ -344,10 +344,11 @@
       <div class="cmd-input-row">
         <i data-lucide="search"></i>
         <input type="text" id="cmdInput" placeholder="Jump to..., or type > for a terminal" autocomplete="off"
-          spellcheck="false" aria-controls="cmdList" aria-describedby="cmdHint">
+          spellcheck="false" role="combobox" aria-label="Jump to a section, or type > for a terminal"
+          aria-autocomplete="list" aria-expanded="true" aria-controls="cmdList" aria-describedby="cmdHint">
         <kbd>Esc</kbd>
       </div>
-      <ul class="cmd-list" id="cmdList" role="listbox">
+      <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Destinations">
         <li role="option" data-target="#hero"><i data-lucide="house"></i>Top</li>
         <li role="option" data-target="#about"><i data-lucide="user"></i>About</li>
         <li role="option" data-target="#projects"><i data-lucide="layers"></i>Selected work</li>
@@ -369,7 +370,7 @@
   <!-- Résumé -->
   <div class="overlay modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
     <div class="modal-panel cv-panel">
-      <header class="modal-head">
+      <div class="modal-head">
         <div>
           <h3 id="cvTitle">Sebastian Miguel Bueno</h3>
           <p>Computer Science student and software developer</p>
@@ -379,7 +380,7 @@
             title="A PDF version is on the way"><span>PDF coming soon</span> <i data-lucide="download"></i></a>
           <button type="button" class="icon-btn" data-close aria-label="Close"><i data-lucide="x"></i></button>
         </div>
-      </header>
+      </div>
       <div class="cv-body">
         <section>
           <h4>Contact</h4>
@@ -427,7 +428,7 @@
   <!-- Certificate viewer -->
   <div class="overlay modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
     <div class="modal-panel cert-panel">
-      <header class="modal-head">
+      <div class="modal-head">
         <div>
           <h3 id="certModalTitle"></h3>
           <p id="certModalMeta"></p>
@@ -437,8 +438,8 @@
               data-lucide="download"></i></a>
           <button type="button" class="icon-btn" data-close aria-label="Close"><i data-lucide="x"></i></button>
         </div>
-      </header>
-      <img id="certModalImg" alt="" class="cert-modal-img">
+      </div>
+      <img id="certModalImg" alt="" class="cert-modal-img" width="2160" height="1215">
     </div>
   </div>
 

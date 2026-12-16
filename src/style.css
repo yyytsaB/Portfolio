@@ -2076,6 +2076,12 @@ kbd {
   color: var(--text-3);
 }
 
+/* The input drops its outline, so the row shows where focus is */
+.cmd-input-row:focus-within {
+  border-bottom-color: var(--line-strong);
+  color: var(--text);
+}
+
 .cmd-input-row input {
   flex: 1;
   height: 56px;
