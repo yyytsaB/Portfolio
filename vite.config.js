@@ -40,6 +40,7 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         ares: resolve(root, 'work/ares/index.html'),
+        mangamatch: resolve(root, 'work/mangamatch/index.html'),
       },
     },
     // three.js (~518 kB, ~130 kB gzipped) is the only chunk past Vite's 500 kB default. It is

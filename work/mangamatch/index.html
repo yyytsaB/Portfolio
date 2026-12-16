@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MangaMatch case study | Sebastian Bueno</title>
+  <meta name="description"
+    content="How MangaMatch, a manga tracker built with Next.js, AniList and Gemini, recommends only real titles: the catalogue picks the candidates and the model can only rank them.">
+  <meta name="author" content="Sebastian Miguel Bueno">
+  <meta name="theme-color" content="#060608">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MangaMatch case study | Sebastian Bueno">
+  <meta property="og:description"
+    content="A manga tracker whose recommendations can only pick real titles from AniList, ranked against your own ratings.">
+  <meta property="og:image" content="/assets/mangamatch-recommend.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/case.css">
+</head>
+
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-pill">
+      <a href="/" class="nav-brand" aria-label="Sebastian Bueno, home">
+        <span class="nav-mark">SB</span>
+        <span class="nav-name">Bueno<span class="dot">.</span></span>
+      </a>
+      <nav class="nav-actions" aria-label="Site">
+        <a href="/#projects" class="btn btn-ghost btn-sm">All work</a>
+        <a href="/#contact" class="btn btn-solid btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <article aria-labelledby="caseTitle">
+      <header class="container case-hero" id="top">
+        <a href="/#projects" class="case-back"><i data-lucide="arrow-left"></i> Selected work</a>
+        <p class="work-meta"><span>Jul 2026</span><span>Web app</span><span>Solo</span></p>
+        <h1 class="case-title" id="caseTitle">MangaMatch</h1>
+        <p class="case-lede">A manga tracker that recommends what to read next.</p>
+        <p class="case-intro">
+          Search real AniList data, keep a shelf of what you read, and get five picks at a time ranked against your
+          own ratings. Every pick is a real manga from AniList, never a title an AI made up.
+        </p>
+        <div class="work-links">
+          <a href="https://mangamatch.vercel.app/" target="_blank" rel="noopener" class="btn btn-solid">Live site
+            <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new tab)</span></a>
+          <a href="https://github.com/yyytsaB/MangaMatch" target="_blank" rel="noopener" class="btn btn-ghost">Source
+            code <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+
+        <dl class="case-glance">
+          <div>
+            <dt>Role</dt>
+            <dd>Solo project</dd>
+          </div>
+          <div>
+            <dt>Catalogue</dt>
+            <dd>AniList GraphQL API, public and keyless</dd>
+          </div>
+          <div>
+            <dt>Ranking</dt>
+            <dd>Gemini 2.5 Flash, structured JSON output</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Next.js, React, TypeScript, Tailwind CSS, Prisma, Turso</dd>
+          </div>
+        </dl>
+
+        <figure class="case-cover">
+          <div class="work-shot">
+            <div class="work-shot-inner">
+              <img src="/assets/mangamatch-recommend.webp" class="is-active" width="1907" height="993"
+                decoding="async" fetchpriority="high"
+                alt="MangaMatch recommendation flow, step one of three: genre, completion status, chapter length and content rating filters, and a free-text box for anything else">
+            </div>
+          </div>
+          <figcaption>Step one of the recommendation flow: filters, then an optional favourite to anchor on, then five
+            picks.</figcaption>
+        </figure>
+      </header>
+
+      <div class="container case-layout">
+        <nav class="case-toc" aria-labelledby="tocTitle">
+          <p class="case-label" id="tocTitle">On this page</p>
+          <ol>
+            <li><a href="#problem"><span aria-hidden="true">01</span>Problem</a></li>
+            <li><a href="#constraints"><span aria-hidden="true">02</span>Constraints</a></li>
+            <li><a href="#architecture"><span aria-hidden="true">03</span>Architecture</a></li>
+            <li><a href="#decisions"><span aria-hidden="true">04</span>Decisions</a></li>
+            <li><a href="#outcome"><span aria-hidden="true">05</span>Outcome</a></li>
+            <li><a href="#links"><span aria-hidden="true">06</span>Links</a></li>
+          </ol>
+        </nav>
+
+        <div class="case-body">
+          <section class="case-section" id="problem" aria-labelledby="problemTitle">
+            <h2 id="problemTitle"><span class="case-label" aria-hidden="true">01</span>Problem</h2>
+            <div class="case-prose">
+              <p>
+                Choosing the next manga usually means scrolling popularity lists that know nothing about what you have
+                already read or how you rated it. A language model is good at explaining why a title might suit you,
+                but on its own it can recommend titles that don't exist.
+              </p>
+              <p>
+                MangaMatch splits the job. Your shelf and your ratings live in the app, the candidates come from
+                AniList's real catalogue, and the model is only allowed to <strong>rank what it was given</strong>.
+              </p>
+            </div>
+          </section>
+
+          <section class="case-section" id="constraints" aria-labelledby="constraintsTitle">
+            <h2 id="constraintsTitle"><span class="case-label" aria-hidden="true">02</span>Constraints</h2>
+            <ul class="case-list">
+              <li><strong>No accounts.</strong> A visitor should reach their shelf without signing up. Each browser
+                gets an anonymous session and a starter shelf on its first visit, so there is something to explore.
+              </li>
+              <li><strong>Real titles only.</strong> Picks must be AniList entries in the manga format, with no light
+                novels or one-shots, and adult titles are always excluded.</li>
+              <li><strong>Someone else's API.</strong> AniList is free and public, so calls time out after 5 seconds,
+                retry, and catalogue results are cached for a minute.</li>
+              <li><strong>An answer while you wait.</strong> The ranking call has a 20-second deadline.</li>
+              <li><strong>Keys stay on the server.</strong> The Gemini key is only used from API routes, sent in a
+                header. Recommendations are the only feature that needs it; everything else works without one.</li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="architecture" aria-labelledby="architectureTitle">
+            <h2 id="architectureTitle"><span class="case-label" aria-hidden="true">03</span>Architecture</h2>
+            <div class="case-prose">
+              <p>
+                A Next.js App Router app on Vercel. Pages talk to API routes, every write route goes through one shared
+                validation module, and every table is scoped to the visitor's session. A recommendation is two steps:
+                build a pool of real candidates, then ask the model to choose from it.
+              </p>
+            </div>
+            <figure class="case-figure">
+              <div class="arch">
+                <ol class="arch-flow" aria-label="MangaMatch request path, in order">
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>01</span>Browser</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Library, search, recommend</strong><span>React 19 pages; library
+                          filters, sort and layout live in the URL</span></li>
+                      <li class="arch-node"><strong>Session cookie</strong><span>Issued by <code>proxy.ts</code> on
+                          the first visit; no sign-up</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>02</span>API routes</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Validation</strong><span>One shared module checks request bodies
+                          before Prisma or the prompt sees them</span></li>
+                      <li class="arch-node"><strong>Library routes</strong><span>Session-scoped shelf, categories,
+                          export and import</span></li>
+                      <li class="arch-node"><strong>/api/recommend</strong><span>Builds the pool, asks for a ranking,
+                          returns five picks</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>03</span>Pool and rank</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Candidate pool</strong><span>Up to 25 AniList titles; shelved,
+                          already-seen and “not interested” ones removed by AniList ID</span></li>
+                      <li class="arch-node"><strong>Ranking prompt</strong><span>Numbered candidates plus your 8–10 and
+                          1–4 ratings in; five indexes and reasons out</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>04</span>Data and services</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Prisma</strong><span>Turso (libSQL) in production, SQLite in
+                          development</span></li>
+                      <li class="arch-node is-external"><strong>AniList GraphQL</strong><span>The catalogue: search,
+                          browse, community “readers also liked”</span></li>
+                      <li class="arch-node is-external"><strong>Gemini API</strong><span>Ranks the pool; never adds to
+                          it</span></li>
+                    </ul>
+                  </li>
+                </ol>
+                <p class="arch-legend" aria-hidden="true"><span>Inside the app</span><span class="is-external">Third-party
+                    service</span></p>
+              </div>
+              <figcaption>
+                The browser calls Next.js API routes with its session cookie. Requests are validated, library data goes
+                through Prisma to Turso, and a recommendation builds a candidate pool from AniList before Gemini ranks
+                it and returns five picks by index.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="case-section" id="decisions" aria-labelledby="decisionsTitle">
+            <h2 id="decisionsTitle"><span class="case-label" aria-hidden="true">04</span>Decisions and trade-offs</h2>
+            <div class="case-decisions">
+              <article class="case-decision">
+                <h3>The model ranks; it doesn't invent</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Gemini receives a numbered list of real candidates, with chapter counts and scores, and must
+                    answer in structured JSON by index, each pick with a short reason. Every pick maps back to an
+                    AniList entry, so a made-up title has nowhere to come from.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>Picks can only be as good as the pool. That is why the pool puts AniList's community
+                    “readers also liked” titles first: for the favourites you anchor on, or your two highest-rated
+                    titles if you don't.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>No thinking for a short list</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>With Gemini 2.5 Flash's default extended thinking, a ranking took 17 to 33 seconds and ran past
+                    the 20-second deadline. Choosing 5 of 25 doesn't need it: a thinking budget of 0 brought it to 3 to
+                    6 seconds. Brief overload responses are retried with backoff.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>The model answers without reasoning first, so the quality has to come from the pool and the
+                    taste signals in the prompt.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>Hidden gems by query, not by prompt</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>“Something different” changes the pool, not the wording: titles sorted by score inside a 2,000 to
+                    20,000 popularity band with a score above 75, stubs under 3 chapters dropped, one title per
+                    franchise, and franchises already on your shelf skipped. What counts as a hidden gem is decided in
+                    code, where it can be tested.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>The thresholds are fixed numbers, so a title just outside the band never shows up as a gem.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>Anonymous sessions, portable data</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Nothing stands between a visitor and their shelf. Every table is scoped to the session cookie, and
+                    the whole library and its categories export to JSON and import back in merge or replace mode.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>The library lives with one browser's cookie; moving it means an export. Optional accounts are on
+                    the roadmap.</dd>
+                </dl>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section" id="outcome" aria-labelledby="outcomeTitle">
+            <h2 id="outcomeTitle"><span class="case-label" aria-hidden="true">05</span>Outcome</h2>
+            <ul class="case-list">
+              <li><strong>Live, no account needed:</strong> library with filters and six sort orders, title pages with
+                ratings and colour-coded categories, search and browse, the three-step recommendation flow, and backup
+                and restore.</li>
+              <li><strong>Recommendations in 3 to 6 seconds</strong> after the thinking budget change, down from 17 to
+                33.</li>
+              <li><strong>CI on every push and pull request to main:</strong> typecheck, Vitest, lint, production build
+                and a Playwright smoke test of the four core flows (library filter to detail and back, search to add,
+                recommend to save, export to import) plus the mobile filter drawer. The smoke test stubs the catalogue
+                and ranking, so it needs no keys.</li>
+              <li><strong>Known limits, written down:</strong> one browser per library, search and browse show one page
+                of results, and content rating follows AniList genres rather than a per-chapter rating.</li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="links" aria-labelledby="linksTitle">
+            <h2 id="linksTitle"><span class="case-label" aria-hidden="true">06</span>Links</h2>
+            <div class="work-links">
+              <a href="https://mangamatch.vercel.app/" target="_blank" rel="noopener" class="btn btn-solid">Live site
+                <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new tab)</span></a>
+              <a href="https://github.com/yyytsaB/MangaMatch" target="_blank" rel="noopener"
+                class="btn btn-ghost">Source code <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a
+                  new tab)</span></a>
+            </div>
+            <a href="/work/ares/" class="case-next" aria-label="Next case study: Project A.R.E.S.">
+              <span class="case-label">Next case study</span>
+              <strong>Project A.R.E.S. <i data-lucide="arrow-right"></i></strong>
+              <p>A NASA Space Apps workout coach that tracks reps and form in the browser.</p>
+            </a>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Sebastian Miguel Bueno</span>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/yyytsaB" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sebastian-miguel-bueno-89b9b7433/" target="_blank"
+          rel="noopener">LinkedIn</a>
+        <a href="mailto:bstybueno24@gmail.com">Email</a>
+        <a href="/">Home</a>
+        <a href="#top" class="to-top">Top <i data-lucide="arrow-up"></i></a>
+      </nav>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true"><span>Bueno.</span></div>
+  </footer>
+
+  <script type="module" src="/src/case.js"></script>
+</body>
+
+</html>
