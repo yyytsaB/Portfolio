@@ -177,6 +177,23 @@ async function auditPage(browser, path, variant) {
     }
   }
 
+  // Arriving with a hash (case-study "All work" / "Contact" links, or typed in) must land on the
+  // section, below the nav, with focus on it, after the page's load-time ScrollTrigger refreshes
+  if (path === '/') {
+    for (const id of ['projects', 'contact']) {
+      const landing = await context.newPage();
+      await landing.goto(`${base}/#${id}`, { waitUntil: 'load' });
+      await landing.waitForTimeout(3000);
+      const [top, focused] = await landing.evaluate(
+        (i) => [Math.round(document.getElementById(i).getBoundingClientRect().top), document.activeElement.id],
+        id
+      );
+      if (top < 0 || top > 120) fail(where, `/#${id} landed with the section ${top}px from the top (want 0-120)`);
+      if (focused !== id) fail(where, `/#${id} left focus on "${focused || "(body)"}" instead of the section`);
+      await landing.close();
+    }
+  }
+
   axe.forEach((v) => fail(where, `axe ${v.id} (${v.impact}, ${v.count}x): ${v.help}\n         ${v.nodes.join('\n         ')}`));
 
   errors.forEach((e) => fail(where, `console: ${e}`));

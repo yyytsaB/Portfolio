@@ -76,15 +76,17 @@ function navOffset() {
   return parseFloat(styles.getPropertyValue('--nav-h')) + parseFloat(styles.getPropertyValue('--nav-top')) + 16;
 }
 
-function scrollToTarget(selector) {
+function scrollToTarget(selector, { immediate = false } = {}) {
   const target = selector === '#hero' ? 0 : document.querySelector(selector);
   if (target === null) return;
+  const behavior = reduceMotion || immediate ? 'auto' : 'smooth';
   if (lenis) {
-    lenis.scrollTo(target, { offset: target === 0 ? 0 : -navOffset(), duration: 1.4 });
+    // Lenis already subtracts the page's scroll-padding-top (the nav's height), like scrollIntoView
+    lenis.scrollTo(target, { duration: 1.4, immediate });
   } else if (target === 0) {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior });
   } else {
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    target.scrollIntoView({ behavior });
   }
 }
 
@@ -1466,4 +1468,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // Re-measure once fonts and images have settled
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  // Arriving with a hash (/#contact from a case study, or typed in): the browser's own jump is
+  // undone by the refreshes above, so land on the target again once they have run
+  const loaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([loaded, document.fonts?.ready]).then(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id || !document.getElementById(id)) return;
+    const selector = `#${CSS.escape(id)}`;
+    requestAnimationFrame(() => {
+      scrollToTarget(selector, { immediate: true });
+      focusTarget(selector);
+    });
+  });
 });
