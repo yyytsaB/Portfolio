@@ -762,7 +762,7 @@ function initSystemMap() {
           reduceMotion,
           onFocus: (node, isPinned) => {
             show(node, isPinned);
-            pinned = map?.pinned?.id ?? pinned;
+            pinned = map ? (map.pinned?.id ?? null) : pinned;
             syncPressed();
           },
         });
