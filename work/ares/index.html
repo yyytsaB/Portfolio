@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project A.R.E.S. case study | Sebastian Bueno</title>
+  <meta name="description"
+    content="How Project A.R.E.S., a NASA Space Apps 2026 workout coach for astronauts, tracks reps and form in the browser with MediaPipe and keeps recording through a comms blackout.">
+  <meta name="author" content="Sebastian Miguel Bueno">
+  <meta name="theme-color" content="#060608">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Project A.R.E.S. case study | Sebastian Bueno">
+  <meta property="og:description"
+    content="A browser workout coach for astronauts: pose tracking, rep counting and form faults on the device, built for NASA Space Apps 2026.">
+  <meta property="og:image" content="/assets/ares-arena.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/case.css">
+</head>
+
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-pill">
+      <a href="/" class="nav-brand" aria-label="Sebastian Bueno, home">
+        <span class="nav-mark">SB</span>
+        <span class="nav-name">Bueno<span class="dot">.</span></span>
+      </a>
+      <nav class="nav-actions" aria-label="Site">
+        <a href="/#projects" class="btn btn-ghost btn-sm">All work</a>
+        <a href="/#contact" class="btn btn-solid btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <article aria-labelledby="caseTitle">
+      <header class="container case-hero" id="top">
+        <a href="/#projects" class="case-back"><i data-lucide="arrow-left"></i> Selected work</a>
+        <p class="work-meta"><span>Nov 2026</span><span>Web app</span><span>NASA Space Apps, team of 3</span></p>
+        <h1 class="case-title" id="caseTitle">Project A.R.E.S.</h1>
+        <p class="case-lede">A workout coach for astronauts on long missions, built for NASA Space Apps 2026.</p>
+        <p class="case-intro">
+          Astronaut Resistance &amp; Exercise System. The webcam watches a workout, the browser counts reps and
+          flags form faults, and a flight surgeon can export the record later. None of it needs a connection to
+          Earth once the app is open.
+        </p>
+        <div class="work-links">
+          <a href="https://project-ares-nasa.vercel.app/" target="_blank" rel="noopener" class="btn btn-solid">Live site
+            <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new tab)</span></a>
+          <a href="https://github.com/yyytsaB/PROJECT-A.R.E.S.-" target="_blank" rel="noopener"
+            class="btn btn-ghost">Source code <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new
+              tab)</span></a>
+        </div>
+
+        <dl class="case-glance">
+          <div>
+            <dt>Context</dt>
+            <dd>NASA Space Apps 2026, Human Research Program problem</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>Team of 3</dd>
+          </div>
+          <div>
+            <dt>Runs on</dt>
+            <dd>The browser only: tracking, scoring and storage stay on the device</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>React, TypeScript, Vite, MediaPipe, Vitest, Playwright</dd>
+          </div>
+        </dl>
+
+        <figure class="case-cover">
+          <div class="work-shot">
+            <div class="work-shot-inner">
+              <img src="/assets/ares-arena.webp" class="is-active" width="1600" height="900" decoding="async"
+                fetchpriority="high"
+                alt="Project A.R.E.S. workout arena: a simulated pose feed tracking a squat as a 33-point skeleton, with knee angles, range of motion and symmetry readouts">
+            </div>
+          </div>
+          <figcaption>Workout Arena, running a simulated squat. 33 landmarks, processed locally.</figcaption>
+        </figure>
+      </header>
+
+      <div class="container case-layout">
+        <nav class="case-toc" aria-labelledby="tocTitle">
+          <p class="case-label" id="tocTitle">On this page</p>
+          <ol>
+            <li><a href="#problem"><span aria-hidden="true">01</span>Problem</a></li>
+            <li><a href="#constraints"><span aria-hidden="true">02</span>Constraints</a></li>
+            <li><a href="#architecture"><span aria-hidden="true">03</span>Architecture</a></li>
+            <li><a href="#decisions"><span aria-hidden="true">04</span>Decisions</a></li>
+            <li><a href="#outcome"><span aria-hidden="true">05</span>Outcome</a></li>
+            <li><a href="#links"><span aria-hidden="true">06</span>Links</a></li>
+          </ol>
+        </nav>
+
+        <div class="case-body">
+          <section class="case-section" id="problem" aria-labelledby="problemTitle">
+            <h2 id="problemTitle"><span class="case-label" aria-hidden="true">01</span>Problem</h2>
+            <div class="case-prose">
+              <p>
+                The challenge came from NASA's Human Research Program: on a long mission, crews have to keep their
+                muscle, bone and exercise performance up, and NASA's astronaut health guidance schedules about
+                <strong>2.5 hours of exercise a day</strong> for it. The further a crew is from Earth, the less anyone
+                on the ground can watch a set in real time and say “go deeper” or “straighten your back”.
+              </p>
+              <p>
+                A.R.E.S. puts that coaching on the device. It tracks four resistance exercises through the webcam
+                (squat, deadlift, overhead press and bicep curl), counts reps, flags faults like insufficient depth or
+                a misaligned spine, and keeps a history that turns into progress along a Mars route and a report a flight
+                surgeon can read.
+              </p>
+            </div>
+          </section>
+
+          <section class="case-section" id="constraints" aria-labelledby="constraintsTitle">
+            <h2 id="constraintsTitle"><span class="case-label" aria-hidden="true">02</span>Constraints</h2>
+            <ul class="case-list">
+              <li><strong>No server to lean on.</strong> Pose tracking, rep counting, scoring and storage all run in the
+                browser. The MediaPipe Pose Landmarker Lite model and its WASM runtime ship with the app, so nothing is
+                fetched from a CDN while it runs.</li>
+              <li><strong>No video.</strong> The camera feed is analysed and discarded; no webcam video is recorded.
+                Video clips would also fill the browser's storage quota quickly.</li>
+              <li><strong>Keep working through a blackout.</strong> An app that is already open has to keep recording
+                workouts with no connection, then catch up when a comms window opens. In the demo, the 24-minute
+                blackout is a manual toggle, not a timed simulation.</li>
+              <li><strong>Survive a live demo.</strong> Camera permission can be blocked on stage, so any workout can
+                also run on simulated reps: a good rep, a shallow rep or a spine fault.</li>
+              <li><strong>Be honest about the science.</strong> The strength retention score and the 75% / 82% / 88%
+                gravity goals are team-defined prototype settings, not NASA standards or medical measurements. The
+                JSON and CSV exports carry that note with them.</li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="architecture" aria-labelledby="architectureTitle">
+            <h2 id="architectureTitle"><span class="case-label" aria-hidden="true">03</span>Architecture</h2>
+            <div class="case-prose">
+              <p>
+                One pipeline, left to right. Everything except the last box runs on the device. The analysis core in
+                <code>src/core/</code> is plain TypeScript with no React, DOM or MediaPipe imports; the camera, canvas
+                and storage sit behind adapters, and React hooks hand the results to the screens.
+              </p>
+            </div>
+            <figure class="case-figure">
+              <div class="arch">
+                <ol class="arch-flow" aria-label="A.R.E.S. pipeline, in order">
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>01</span>Capture</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Webcam or simulator</strong><span>Live frames, or scripted good,
+                          shallow and spine-fault reps</span></li>
+                      <li class="arch-node"><strong>MediaPipe Pose</strong><span>33 landmarks per frame; the library
+                          loads on demand, model and WASM served locally</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>02</span>Analyse</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Normalise</strong><span>Centre on the pelvis, scale by the torso,
+                          so angles don't depend on height or distance</span></li>
+                      <li class="arch-node"><strong>Exercise catalog</strong><span>JSON joint triplets, target angles
+                          and tolerances for each lift</span></li>
+                      <li class="arch-node"><strong>Rep state machine</strong><span>Idle, eccentric, inflection,
+                          concentric, completed, with hysteresis against one-frame noise</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>03</span>Record</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Fault snapshot</strong><span>The 33-point pose at the turning point
+                          of a faulty rep, saved as JSON</span></li>
+                      <li class="arch-node"><strong>Mission store</strong><span>localStorage, with an in-memory
+                          fallback if storage throws</span></li>
+                      <li class="arch-node"><strong>Sync queue</strong><span>Fills during a blackout, flushes when the
+                          window opens</span></li>
+                    </ul>
+                  </li>
+                  <li class="arch-group">
+                    <p class="arch-group-title"><span>04</span>Report</p>
+                    <ul class="arch-nodes">
+                      <li class="arch-node"><strong>Logs and replay</strong><span>History with filters, and the fault
+                          snapshot redrawn as a skeleton</span></li>
+                      <li class="arch-node"><strong>Flight surgeon export</strong><span>JSON and CSV, plus browser
+                          print</span></li>
+                      <li class="arch-node is-external"><strong>Mission Control sync</strong><span>Optional: Supabase
+                          when configured, otherwise a local acknowledgement log</span></li>
+                    </ul>
+                  </li>
+                </ol>
+                <p class="arch-legend" aria-hidden="true"><span>On the device</span><span class="is-external">Optional,
+                    off the device</span></p>
+              </div>
+              <figcaption>
+                Camera or simulator frames become 33 landmarks, are normalised and measured against the exercise
+                catalog, and drive the rep state machine. Faulty reps leave a pose snapshot; sessions go to local
+                storage and a sync queue, and come out as logs, replays and exports. Only the optional sync leaves the
+                device.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="case-section" id="decisions" aria-labelledby="decisionsTitle">
+            <h2 id="decisionsTitle"><span class="case-label" aria-hidden="true">04</span>Decisions and trade-offs</h2>
+            <div class="case-decisions">
+              <article class="case-decision">
+                <h3>Skeletons, not video clips</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Storing webcam clips offline would quickly hit browser storage quotas, and the app records no
+                    video at all. A faulty rep instead saves a small JSON snapshot: the 33-point pose at its turning
+                    point, plus the angle, symmetry and faults. The logs redraw it as a skeleton on a canvas.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>The replay shows the pose at the moment of the fault, not the whole movement.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>Exercises are data</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>All four lifts share one rep state machine. Each is a JSON entry with the joints to measure, its
+                    start and target angles, a hysteresis buffer, and limits for trunk lean and left-right symmetry.
+                    Adding or tuning an exercise needs no new state-machine code or UI branch.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>A movement has to fit that shape: one primary joint angle travelling to a target and back.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>A pure core, tested at its seams</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Kinematics, rep counting, scoring and the sync queue are pure functions with timestamps passed
+                    in, so the same input always gives the same result. Simulated reps are pose frames too, so they run
+                    through the same rep counter as the camera, and the end-to-end tests feed scripted frames instead
+                    of a webcam.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>More structure up front than a hackathon usually gets: six agreed test seams and hook contracts
+                    before the screens were styled.</dd>
+                </dl>
+              </article>
+              <article class="case-decision">
+                <h3>Local first, sync when possible</h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>The device's own storage is the source of truth, so a workout recorded during a blackout never
+                    waits on the network. Queued sessions flush when the comms window opens.</dd>
+                  <dt>Trade-off</dt>
+                  <dd>There is no service worker. The app keeps working offline once it is open, but a fresh,
+                    uncached start still needs a connection. The data also lives in one browser until it is synced or
+                    exported.</dd>
+                </dl>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section" id="outcome" aria-labelledby="outcomeTitle">
+            <h2 id="outcomeTitle"><span class="case-label" aria-hidden="true">05</span>Outcome</h2>
+            <ul class="case-list">
+              <li><strong>Live, with all six modules working:</strong> Command Center, Workout Arena, Expedition
+                Journey, Medical Telemetry, Workout Logs &amp; History, and Profile &amp; Mission Settings.</li>
+              <li><strong>Tested at every layer.</strong> Vitest covers the core, adapters and hooks; Playwright runs the
+                end-to-end flows in Chromium, plus a separate check of the production build on static hosting.</li>
+              <li><strong>Demo-proof.</strong> If the camera is blocked or missing, the error says so in plain words
+                and points to the simulator, which drives the same pipeline.</li>
+              <li><strong>Sources on screen.</strong> The NASA, CSA, ESA and JAXA references behind the project are
+                listed inside the app, in its own data and partner sources section.</li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="links" aria-labelledby="linksTitle">
+            <h2 id="linksTitle"><span class="case-label" aria-hidden="true">06</span>Links</h2>
+            <div class="work-links">
+              <a href="https://project-ares-nasa.vercel.app/" target="_blank" rel="noopener" class="btn btn-solid">Live
+                site <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a new tab)</span></a>
+              <a href="https://github.com/yyytsaB/PROJECT-A.R.E.S.-" target="_blank" rel="noopener"
+                class="btn btn-ghost">Source code <i data-lucide="arrow-up-right"></i><span class="sr-only">(opens in a
+                  new tab)</span></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Sebastian Miguel Bueno</span>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/yyytsaB" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sebastian-miguel-bueno-89b9b7433/" target="_blank"
+          rel="noopener">LinkedIn</a>
+        <a href="mailto:bstybueno24@gmail.com">Email</a>
+        <a href="/">Home</a>
+        <a href="#top" class="to-top">Top <i data-lucide="arrow-up"></i></a>
+      </nav>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true"><span>Bueno.</span></div>
+  </footer>
+
+  <script type="module" src="/src/case.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,710 @@
+/* ==========================================================================
+   CASE STUDIES (the pages under work/)
+   Loaded after style.css and built from its tokens, buttons, chips and
+   work-shot frame. The architecture diagram borrows the system map's
+   plotter frame: dot grid, corner ticks, mono labels, dithered markers.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.case-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+.case-page .nav-pill {
+  gap: 12px;
+}
+
+.case-page .nav-actions {
+  margin-left: auto;
+}
+
+.case {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--nav-h) + var(--nav-top) + clamp(32px, 6vw, 72px));
+}
+
+/* -------------------------------------------------------------- HERO */
+.case-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.4vw, 28px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* The system map's dot grid, fading out under the title */
+.case-hero::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--nav-h) + var(--nav-top) + 72px)) 0 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.5px) 0 0 / 24px 24px;
+  -webkit-mask-image: radial-gradient(80% 70% at 30% 30%, #000, transparent 75%);
+  mask-image: radial-gradient(80% 70% at 30% 30%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+}
+
+.case-back:hover {
+  color: var(--text);
+}
+
+.case-back .lucide {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--t-fast);
+}
+
+.case-back:hover .lucide {
+  transform: translateX(-3px);
+}
+
+.case-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.case-lede {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.875rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.case-intro {
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+}
+
+.case-hero .work-links {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.case-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(8px, 2vw, 24px);
+}
+
+.case-cover .work-shot {
+  border-radius: var(--r-card);
+}
+
+.case-cover figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+/* The diagram's caption is its text version, so it reads as prose */
+.case-figure figcaption {
+  max-width: 72ch;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+/* -------------------------------------------------------------- GLANCE */
+.case-glance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-glance > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 22px 0;
+}
+
+.case-glance > div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.case-glance dt,
+.case-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.case-glance dd {
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------- LAYOUT */
+.case-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(48px, 7vw, 96px) var(--section-y);
+}
+
+.case-toc {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--nav-top) + 24px);
+  align-self: start;
+}
+
+.case-toc ol {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.case-toc a {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 7px 0 7px 16px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  transition: color var(--t-fast);
+}
+
+.case-toc a span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+  color: var(--text-3);
+}
+
+.case-toc a:hover,
+.case-toc a[aria-current='true'] {
+  color: var(--text);
+}
+
+.case-toc a[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.case-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 8vw, 120px);
+  min-width: 0;
+}
+
+.case-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-section > h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.case-section > h2 .case-label {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.case-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 68ch;
+  color: var(--text-2);
+}
+
+.case-prose strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.case-prose a,
+.case-decision a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--t-fast);
+}
+
+.case-prose a:hover,
+.case-decision a:hover {
+  text-decoration-color: var(--text);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text);
+}
+
+/* Constraint and outcome lists: a dithered square marks each item */
+.case-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 72ch;
+  border-top: 1px solid var(--line);
+}
+
+.case-list li {
+  position: relative;
+  padding: 16px 0 16px 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.case-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  background: repeating-conic-gradient(var(--text) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+.case-list strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* -------------------------------------------------------------- DIAGRAM */
+.case-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arch {
+  position: relative;
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(70% 70% at 50% 50%, rgba(255, 255, 255, 0.035), transparent 70%),
+    rgba(13, 13, 17, 0.72);
+}
+
+/* Corner ticks, as on the system map */
+.arch::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 0 / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 0 / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 100% 0 / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 100% 0 / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 100% 100% / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) 100% 100% / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+.arch-flow {
+  --arrow: 28px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: var(--arrow);
+}
+
+.arch-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Arrow to the next stage, drawn (not text) so screen readers skip it */
+.arch-group + .arch-group::before {
+  content: '';
+  position: absolute;
+  top: 42px;
+  left: calc(-1 * var(--arrow) + 6px);
+  width: calc(var(--arrow) - 12px);
+  height: 1px;
+  background: var(--text-3);
+}
+
+.arch-group + .arch-group::after {
+  content: '';
+  position: absolute;
+  top: 39px;
+  left: -11px;
+  border: 3.5px solid transparent;
+  border-left: 5px solid var(--text-3);
+}
+
+.arch-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.arch-group-title span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.arch-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arch-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 12px 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  background: rgba(6, 6, 8, 0.82);
+}
+
+.arch-node::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  background: repeating-conic-gradient(var(--text) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+.arch-node strong {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.arch-node span {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* Outside the device / outside the app: dashed, like an "exploring" chip */
+.arch-node.is-external {
+  border-style: dashed;
+  background: transparent;
+}
+
+.arch-node.is-external::before {
+  background: none;
+  border: 1px solid var(--text-3);
+}
+
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.arch-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-legend span::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: repeating-conic-gradient(var(--text) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+.arch-legend span.is-external::before {
+  background: none;
+  border: 1px solid var(--text-3);
+}
+
+/* -------------------------------------------------------------- DECISIONS */
+.case-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: decision;
+}
+
+.case-decision {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 12px clamp(20px, 3vw, 48px);
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  counter-increment: decision;
+}
+
+.case-decision h3 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.case-decision h3::before {
+  content: 'D' counter(decision, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.case-decision dl {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px 16px;
+  color: var(--text-2);
+}
+
+.case-decision dt {
+  padding-top: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.case-decision dd + dt {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.case-decision dt + dd {
+  margin: 0;
+}
+
+.case-decision dd + dt + dd {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* -------------------------------------------------------------- NEXT */
+.case-next {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.case-next:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.case-next strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.case-next strong .lucide {
+  width: 0.8em;
+  height: 0.8em;
+  transition: transform var(--t-fast);
+}
+
+.case-next:hover strong .lucide {
+  transform: translateX(4px);
+}
+
+.case-next p {
+  color: var(--text-2);
+}
+
+/* -------------------------------------------------------------- RESPONSIVE */
+@media (max-width: 1100px) {
+  .arch-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  /* Rows wrap, so the arrow only makes sense inside a row */
+  .arch-group:nth-child(odd) + .arch-group::before,
+  .arch-group:nth-child(odd) + .arch-group::after {
+    display: block;
+  }
+
+  .arch-group:nth-child(even) + .arch-group::before,
+  .arch-group:nth-child(even) + .arch-group::after {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-toc {
+    position: static;
+  }
+
+  .case-toc ol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-left: 0;
+  }
+
+  .case-toc a {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .case-toc a[aria-current='true']::before {
+    display: none;
+  }
+
+  .case-glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-glance > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .case-glance > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .case-decision {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-flow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--arrow);
+  }
+
+  /* Stacked: every stage points down to the next */
+  .arch-group + .arch-group::before,
+  .arch-group:nth-child(even) + .arch-group::before {
+    display: block;
+    top: calc(-1 * var(--arrow) + 6px);
+    left: 20px;
+    width: 1px;
+    height: calc(var(--arrow) - 12px);
+  }
+
+  .arch-group + .arch-group::after,
+  .arch-group:nth-child(even) + .arch-group::after {
+    display: block;
+    top: -11px;
+    left: 16.5px;
+    border: 3.5px solid transparent;
+    border-top: 5px solid var(--text-3);
+  }
+
+  .case-glance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-glance > div,
+  .case-glance > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .case-glance > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .case-decision dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .case-decision dd + dt {
+    margin-top: 6px;
+  }
+
+  .case-decision dd + dt + dd {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
