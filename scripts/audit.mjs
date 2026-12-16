@@ -223,6 +223,19 @@ async function auditPage(browser, path, variant) {
     if (head !== 'Runs out first') fail(where, `runway dial at 3000 MB a day reads "${head}"`);
     if (valuetext !== '2.9 GB a day') fail(where, `runway slider aria-valuetext is "${valuetext}"`);
     if (!status.startsWith('Runs out first')) fail(where, `runway dial announced "${status}"`);
+
+    // A viewport too short to ever show half the dial block must still fill it on scroll
+    const short = await browser.newPage({ viewport: { width: 360, height: 240 }, isMobile: true });
+    await short.goto(base + path, { waitUntil: 'load' });
+    await scrollThrough(short);
+    await short.locator('#runway').scrollIntoViewIfNeeded();
+    await short.waitForTimeout(1800);
+    const [blockH, shown] = await short.evaluate(() => [
+      Math.round(document.querySelector('#runway').getBoundingClientRect().height),
+      document.querySelector('#runwayValue').textContent,
+    ]);
+    if (shown !== '4.8 GB') fail(where, `runway dial in a 360x240 viewport (block ${blockH}px) stopped at "${shown}"`);
+    await short.close();
   }
 
   axe.forEach((v) => fail(where, `axe ${v.id} (${v.impact}, ${v.count}x): ${v.help}\n         ${v.nodes.join('\n         ')}`));

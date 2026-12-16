@@ -148,7 +148,9 @@ if (root) {
   $('runwayControls').hidden = false;
   render();
 
-  // First view: the arc sweeps out from now to how far the data gets
+  // First view: the arc sweeps out from now to how far the data gets. It starts once any of the
+  // block reaches the top 60% of the viewport, not at a share of the block, so a short viewport
+  // (small phone, large zoom or text) that can never show half of it still gets a full dial.
   if (!reduceMotion) {
     root.classList.add('is-primed');
     setDial(0);
@@ -167,7 +169,7 @@ if (root) {
           })
         );
       },
-      { threshold: 0.5 }
+      { rootMargin: '0px 0px -40% 0px', threshold: 0 }
     );
     io.observe(root);
   }
