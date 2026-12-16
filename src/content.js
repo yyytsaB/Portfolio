@@ -79,7 +79,7 @@ export const projects = [
     caseStudy: '/work/mangamatch/',
     tagline: 'A manga tracker that recommends what to read next.',
     description:
-      'Search real AniList data, shelve what you read and sort it with your own colour-coded categories. Gemini ranks five picks at a time, each a real AniList title with a reason it fits, and your own ratings steer it toward or away from titles. A “something different” mode digs up highly rated hidden gems. No account needed, and the whole library exports to JSON.',
+      'Search real AniList data, shelve what you read with chapter progress and notes, and sort it with your own colour-coded categories. Gemini ranks five picks at a time, each a real AniList title with a reason it fits, and your own ratings steer it toward or away from titles. A “something different” mode digs up highly rated hidden gems. No account needed, and the whole library exports to JSON.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Turso', 'AniList API', 'Gemini API'],
     links: { live: 'https://mangamatch.vercel.app/', source: 'https://github.com/yyytsaB/MangaMatch' },
     images: [
