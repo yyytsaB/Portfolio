@@ -1174,8 +1174,13 @@ function syncCombobox() {
 }
 
 function highlight(i) {
-  const options = visibleOptions();
   syncCombobox();
+  // In terminal mode the list is hidden, so there is no option for the input to point at
+  if (term.on || $('#cmdList').hidden) {
+    $('#cmdInput').removeAttribute('aria-activedescendant');
+    return;
+  }
+  const options = visibleOptions();
   if (!options.length) return;
   paletteIndex = (i + options.length) % options.length;
   $$('#cmdList li').forEach((o) => {

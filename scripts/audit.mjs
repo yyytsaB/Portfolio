@@ -177,6 +177,22 @@ async function auditPage(browser, path, variant) {
     }
   }
 
+  // The palette's combobox must not point at a hidden option once terminal mode is on
+  if (path === '/' && variant.name === 'desktop') {
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('#cmdPalette.is-open');
+    await page.keyboard.type('term');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    const [expanded, active] = await page.evaluate(() => {
+      const input = document.querySelector('#cmdInput');
+      return [input.getAttribute('aria-expanded'), input.getAttribute('aria-activedescendant')];
+    });
+    if (expanded !== 'false' || active) fail(where, `terminal mode left aria-expanded=${expanded}, aria-activedescendant=${active}`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+  }
+
   // Arriving with a hash (case-study "All work" / "Contact" links, or typed in) must land on the
   // section, below the nav, with focus on it, after the page's load-time ScrollTrigger refreshes
   if (path === '/') {
