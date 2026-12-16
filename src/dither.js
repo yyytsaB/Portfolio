@@ -315,6 +315,7 @@ export function initDither({
     destroy: () => {
       stop();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', render);
       renderer.dispose();
       renderTarget.dispose();
       waveMaterial.dispose();
