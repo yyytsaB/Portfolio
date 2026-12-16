@@ -31,7 +31,8 @@ const small = document.createElement('canvas');
 const sctx = small.getContext('2d', { willReadFrequently: true });
 
 function whenLoaded(img) {
-  if (img.complete && img.naturalWidth) return Promise.resolve();
+  // A broken image is also "complete"; its error event has already fired
+  if (img.complete) return img.naturalWidth ? Promise.resolve() : Promise.reject(new Error('img failed'));
   if (img.loading === 'lazy') img.loading = 'eager';
   return new Promise((resolve, reject) => {
     img.addEventListener('load', resolve, { once: true });
