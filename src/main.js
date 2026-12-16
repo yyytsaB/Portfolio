@@ -30,6 +30,7 @@ import {
 } from 'lucide';
 import { links, projects, skillGroups, certifications } from './content.js';
 import { buildGraph, describeNode } from './graph.js';
+import { createDitherReveal } from './ditherReveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -168,11 +169,28 @@ function renderWork() {
     })
     .join('');
 
-  // Screenshot switching
+  // Screenshot switching; each shot resolves out of the dither on first view and on every switch
   $$('.work-card', stack).forEach((card) => {
     const shots = $$('.work-shot img', card);
     const thumbs = $$('.work-thumb', card);
+    let current = 0;
+    let reveal = null;
+    if (!reduceMotion && shots.length) {
+      reveal = createDitherReveal($('.work-shot-inner', card));
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          io.disconnect();
+          reveal.play(shots[current], 'enter');
+        },
+        { threshold: 0.35 }
+      );
+      io.observe($('.work-shot', card));
+    }
     const show = (i) => {
+      if (i === current) return;
+      current = i;
+      reveal?.play(shots[i], 'switch');
       shots.forEach((s, n) => s.classList.toggle('is-active', n === i));
       thumbs.forEach((t, n) => {
         t.classList.toggle('is-active', n === i);
