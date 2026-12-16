@@ -267,13 +267,10 @@ export function initDither({
   );
 
   const clock = new THREE.Clock();
-  let animId;
+  let animId = null;
+  let paused = false;
 
-  function animate() {
-    if (!disableAnimation) {
-      waveUniforms.time.value = clock.getElapsedTime();
-    }
-
+  function render() {
     // 1. Render smooth wave to offscreen target
     renderer.setRenderTarget(renderTarget);
     renderer.render(waveScene, camera);
@@ -281,15 +278,42 @@ export function initDither({
     // 2. Render pixelated dither pass to screen canvas
     renderer.setRenderTarget(null);
     renderer.render(ditherScene, camera);
+  }
 
+  function animate() {
+    waveUniforms.time.value = clock.getElapsedTime();
+    render();
     animId = requestAnimationFrame(animate);
   }
 
-  animate();
+  function start() {
+    if (animId !== null || paused || disableAnimation) return;
+    animId = requestAnimationFrame(animate);
+  }
+
+  function stop() {
+    if (animId === null) return;
+    cancelAnimationFrame(animId);
+    animId = null;
+  }
+
+  // Static mode (reduced motion) draws once and again on resize
+  if (disableAnimation) {
+    render();
+    window.addEventListener('resize', render);
+  } else {
+    start();
+  }
 
   return {
+    // Pause the render loop while the canvas is hidden behind the scrim
+    setPaused(value) {
+      paused = value;
+      if (paused) stop();
+      else start();
+    },
     destroy: () => {
-      cancelAnimationFrame(animId);
+      stop();
       window.removeEventListener('resize', resize);
       renderer.dispose();
       renderTarget.dispose();
