@@ -95,6 +95,7 @@ export const projects = [
     date: '2026-08',
     type: 'Android app, v1.4.0',
     role: 'Solo',
+    caseStudy: '/work/datrack/',
     tagline: 'Tells you whether your prepaid mobile data will last until the promo expires, or how early it runs out.',
     description:
       'Pick a Smart, Globe, DITO, TM or GOMO preset and DATRACK measures your mobile data on the phone itself to forecast the runway: data to spare at expiry, or how early it runs out, with a plain note on how far to trust the estimate. Version 1.4 brings a radial dial, light and dark themes and three home-screen widgets, and a later UX pass puts reload and balance-update shortcuts on Home. No account, no backend and no SMS access.',

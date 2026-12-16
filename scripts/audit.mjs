@@ -23,7 +23,7 @@ const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const args = process.argv.slice(2);
 const base = (args.find((a) => /^https?:\/\//.test(a)) || 'http://localhost:4173').replace(/\/$/, '');
 const extra = args.filter((a) => a.startsWith('/'));
-const pages = extra.length ? extra : ['/', '/work/ares/', '/work/mangamatch/'];
+const pages = extra.length ? extra : ['/', '/work/ares/', '/work/mangamatch/', '/work/datrack/'];
 
 const variants = [
   { name: 'desktop', viewport: { width: 1440, height: 900 } },
