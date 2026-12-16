@@ -62,7 +62,11 @@ async function auditPage(browser, path, variant) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('console', (m) => {
+    // The résumé button probes for public/assets/resume.pdf; a 404 there is expected until it exists
+    if (m.type() !== 'error' || m.location().url?.endsWith('/assets/resume.pdf')) return;
+    errors.push(m.text());
+  });
   page.on('requestfailed', (r) => {
     // Fonts are third-party; a missing résumé is expected until it is added
     const url = r.url();
