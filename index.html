@@ -198,6 +198,35 @@
       </div>
     </section>
 
+    <!-- ============================== SYSTEM MAP ============================== -->
+    <section class="section system" id="system" aria-labelledby="systemTitle">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="systemTitle" data-split>System map</h2>
+          <p class="section-sub">Every project wired to the tools it runs on. Pick a project to trace its stack, or a tool
+            to see where it shows up.</p>
+        </header>
+
+        <div class="system-grid">
+          <div class="system-stage" id="systemStage">
+            <canvas id="systemCanvas" aria-hidden="true"></canvas>
+            <div class="system-labels" id="systemLabels" aria-hidden="true"></div>
+            <p class="system-stats" id="systemStats"></p>
+          </div>
+
+          <div class="system-panel">
+            <div class="system-readout" id="systemReadout" aria-live="polite">
+              <p class="system-readout-title">All systems</p>
+              <p class="system-readout-body" id="systemReadoutBody"></p>
+            </div>
+            <ul class="system-list" id="systemList" aria-label="Projects on the map">
+              <!-- Rendered from src/content.js -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== SKILLS ============================== -->
     <section class="section skills" id="arsenal" aria-labelledby="skillsTitle">
       <div class="container">
@@ -322,6 +351,7 @@
         <li role="option" data-target="#about"><i data-lucide="user"></i>About</li>
         <li role="option" data-target="#projects"><i data-lucide="layers"></i>Selected work</li>
         <li role="option" data-target="#archive"><i data-lucide="list"></i>All projects</li>
+        <li role="option" data-target="#system"><i data-lucide="waypoints"></i>System map</li>
         <li role="option" data-target="#arsenal"><i data-lucide="wrench"></i>Skills</li>
         <li role="option" data-target="#credentials"><i data-lucide="award"></i>Certifications</li>
         <li role="option" data-target="#contact"><i data-lucide="send"></i>Contact</li>

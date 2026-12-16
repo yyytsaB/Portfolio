@@ -24,10 +24,12 @@ import {
   Search,
   Send,
   User,
+  Waypoints,
   Wrench,
   X,
 } from 'lucide';
 import { links, projects, skillGroups, certifications } from './content.js';
+import { buildGraph, describeNode } from './graph.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +51,7 @@ function renderIcons() {
   createIcons({
     icons: {
       ArrowDownRight, ArrowUp, ArrowUpRight, Award, Copy, Download, FileText,
-      House, Layers, List, Search, Send, User, Wrench, X,
+      House, Layers, List, Search, Send, User, Waypoints, Wrench, X,
     },
   });
 }
@@ -661,6 +663,127 @@ function initArchive() {
   });
 }
 
+/* --------------------------------------------------------------------------
+   SYSTEM MAP
+   The list and readout are plain HTML and work on their own. The WebGL map
+   (three.js, shared chunk with the hero dither) loads when the section is close.
+   -------------------------------------------------------------------------- */
+function initSystemMap() {
+  const stage = $('#systemStage');
+  if (!stage) return;
+  const graph = buildGraph(projects);
+  const list = $('#systemList');
+  const title = $('.system-readout-title');
+  const body = $('#systemReadoutBody');
+  const { counts } = graph;
+  const idle = {
+    title: 'All systems',
+    body: `${counts.projects} projects, ${counts.tools} tools and ${counts.links} links between them. Hover or tap a node to trace it.`,
+  };
+  $('#systemStats').textContent = `${counts.projects} projects / ${counts.tools} tools / ${counts.links} links`;
+
+  list.innerHTML = graph.nodes
+    .filter((node) => node.kind === 'project')
+    .map(
+      (node) => `<li><button type="button" class="system-item" data-node="${escapeHtml(node.id)}" aria-pressed="false">
+        <span>${escapeHtml(node.label)}</span><small>${node.neighbors.size}</small></button></li>`
+    )
+    .join('');
+  const items = $$('.system-item', list);
+
+  let map = null;
+  let pinned = null;
+
+  const show = (node, isPinned = false) => {
+    const text = node ? describeNode(graph, node) : idle;
+    title.textContent = text.title;
+    body.textContent = text.body;
+    title.classList.toggle('is-pinned', Boolean(node && isPinned));
+  };
+  const syncPressed = () => {
+    items.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.node === pinned)));
+  };
+  show(null);
+
+  // The list drives the map (and still works if WebGL never loads)
+  items.forEach((btn) => {
+    const id = btn.dataset.node;
+    const node = graph.byId.get(id);
+    const enter = () => {
+      if (map) map.hover(id);
+      else show(node);
+    };
+    const leave = () => {
+      if (map) map.hover(null);
+      else show(pinned ? graph.byId.get(pinned) : null, true);
+    };
+    btn.addEventListener('mouseenter', enter);
+    btn.addEventListener('focus', enter);
+    btn.addEventListener('mouseleave', leave);
+    btn.addEventListener('blur', leave);
+    btn.addEventListener('click', () => {
+      if (map) {
+        map.pin(id);
+        pinned = map.pinned?.id ?? null;
+      } else {
+        pinned = pinned === id ? null : id;
+        show(pinned ? node : null, true);
+      }
+      syncPressed();
+    });
+  });
+
+  const load = () =>
+    import('./systemmap.js')
+      .then(({ initSystemMap: start }) => {
+        map = start({
+          canvas: $('#systemCanvas'),
+          labelsEl: $('#systemLabels'),
+          graph,
+          reduceMotion,
+          onFocus: (node, isPinned) => {
+            show(node, isPinned);
+            pinned = map?.pinned?.id ?? pinned;
+            syncPressed();
+          },
+        });
+        if (pinned) map.pin(pinned);
+        stage.classList.add('is-live');
+        if (!reduceMotion) {
+          ScrollTrigger.create({
+            trigger: stage,
+            start: 'top 95%',
+            end: 'top 25%',
+            scrub: true,
+            onUpdate: (self) => map.setProgress(self.progress),
+            onRefresh: (self) => map.setProgress(self.progress),
+          });
+        }
+      })
+      .catch(() => stage.classList.add('is-fallback'));
+
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      load();
+    },
+    { rootMargin: '600px 0px' }
+  );
+  io.observe(stage);
+
+  if (!reduceMotion) {
+    gsap.from(['.system-readout', '.system-list li'], {
+      y: 24,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.04,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: '.system-panel', start: 'top 85%' },
+    });
+  }
+}
+
 function initSkills() {
   if (reduceMotion) return;
   gsap.from('.skill-cell', {
@@ -1103,6 +1226,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAbout();
   initWork();
   initArchive();
+  initSystemMap();
   initSkills();
   initCerts();
   initContactMotion();
