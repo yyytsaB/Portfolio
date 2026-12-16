@@ -120,6 +120,52 @@
                 the estimate is based on and how far to trust it.
               </p>
             </div>
+            <figure class="case-figure">
+              <div class="arch runway" id="runway">
+                <div class="runway-dial" aria-hidden="true">
+                  <svg class="runway-svg" viewBox="0 0 240 240" focusable="false">
+                    <g class="runway-ticks" id="runwayTicks">
+                      <line x1="120" y1="14" x2="120" y2="6" class="is-now"></line>
+                      <line x1="226" y1="120" x2="234" y2="120"></line>
+                      <line x1="120" y1="226" x2="120" y2="234"></line>
+                      <line x1="14" y1="120" x2="6" y2="120"></line>
+                    </g>
+                    <circle class="runway-track" cx="120" cy="120" r="96"></circle>
+                    <circle class="runway-arc" id="runwayArc" cx="120" cy="120" r="96" pathLength="100"
+                      transform="rotate(-90 120 120)" style="stroke-dashoffset: 0"></circle>
+                    <g class="runway-tip" id="runwayTip" style="transform: rotate(360deg)">
+                      <circle cx="120" cy="24" r="4"></circle>
+                    </g>
+                  </svg>
+                  <p class="runway-readout"><strong id="runwayValue">4.8 GB</strong><span id="runwayUnit">spare at
+                      expiry</span></p>
+                </div>
+                <div class="runway-copy">
+                  <p class="case-label">The forecast in miniature</p>
+                  <p class="runway-head" id="runwayHead">Lasts until expiry</p>
+                  <p class="runway-sub" id="runwaySub">About 4.8 GB would be unused when the promo expires in 4 days.</p>
+                  <div class="runway-controls" id="runwayControls" hidden>
+                    <div class="runway-field">
+                      <label for="runwayDaily">Daily use</label>
+                      <output id="runwayDailyOut" for="runwayDaily">200 MB</output>
+                      <input type="range" id="runwayDaily" min="50" max="3000" step="50" value="200"
+                        aria-valuetext="200 MB a day">
+                    </div>
+                    <div class="runway-field">
+                      <label for="runwayDays">Days until expiry</label>
+                      <output id="runwayDaysOut" for="runwayDays">4 days</output>
+                      <input type="range" id="runwayDays" min="1" max="30" step="1" value="4"
+                        aria-valuetext="4 days">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                A sketch of the Home forecast for a promo with 5.6 GB left. The ring is the time until expiry, one tick per
+                day, and the arc is how far the data gets. It assumes steady daily use and leaves out the app's
+                calibration, idle handling and range.
+              </figcaption>
+            </figure>
           </section>
 
           <section class="case-section" id="constraints" aria-labelledby="constraintsTitle">
@@ -307,6 +353,7 @@
   </footer>
 
   <script type="module" src="/src/case.js"></script>
+  <script type="module" src="/src/runway.js"></script>
 </body>
 
 </html>

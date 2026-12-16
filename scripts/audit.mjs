@@ -210,6 +210,21 @@ async function auditPage(browser, path, variant) {
     }
   }
 
+  // DATRACK's runway dial: keyboard-driven sliders must update the result and announce it once settled
+  if (path === '/work/datrack/' && variant.name === 'desktop') {
+    await page.focus('#runwayDaily');
+    await page.keyboard.press('End');
+    await page.waitForTimeout(900);
+    const [head, valuetext, status] = await page.evaluate(() => [
+      document.querySelector('#runwayHead').textContent,
+      document.querySelector('#runwayDaily').getAttribute('aria-valuetext'),
+      document.querySelector('#runway [role="status"]')?.textContent || '',
+    ]);
+    if (head !== 'Runs out first') fail(where, `runway dial at 3000 MB a day reads "${head}"`);
+    if (valuetext !== '2.9 GB a day') fail(where, `runway slider aria-valuetext is "${valuetext}"`);
+    if (!status.startsWith('Runs out first')) fail(where, `runway dial announced "${status}"`);
+  }
+
   axe.forEach((v) => fail(where, `axe ${v.id} (${v.impact}, ${v.count}x): ${v.help}\n         ${v.nodes.join('\n         ')}`));
 
   errors.forEach((e) => fail(where, `console: ${e}`));
