@@ -124,6 +124,11 @@ ol {
   border-radius: 4px;
 }
 
+/* Sections take focus when an in-page link lands on them; the move itself needs no ring */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 [hidden] {
   display: none !important;
 }

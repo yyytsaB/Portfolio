@@ -87,6 +87,15 @@ function scrollToTarget(selector) {
   }
 }
 
+// In-page links scroll with Lenis, so the browser never moves focus for them. Move it by hand,
+// or the skip link and nav links leave keyboard users back at the top of the tab order.
+function focusTarget(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  if (!el.matches('a[href], button, input, textarea, select, [tabindex]')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+
 let toastTimer;
 function showToast(message) {
   const toast = $('#toast');
@@ -1029,9 +1038,11 @@ function initNav() {
     if (!link) return;
     const hash = link.getAttribute('href');
     if (hash.length < 2) return;
+    if (!document.querySelector(hash)) return;
     e.preventDefault();
     closeMenu();
     scrollToTarget(hash);
+    focusTarget(hash);
   });
 
   // Mobile menu
@@ -1180,7 +1191,10 @@ function openPalette(mode = 'nav') {
 function runOption(li) {
   if (!li) return;
   closeOverlay(true);
-  if (li.dataset.target) scrollToTarget(li.dataset.target);
+  if (li.dataset.target) {
+    scrollToTarget(li.dataset.target);
+    focusTarget(li.dataset.target);
+  }
   else if (li.dataset.action === 'cv') openOverlay($('#cvModal'));
   else if (li.dataset.action === 'email') copyEmail();
   else if (li.dataset.action === 'terminal') openPalette('terminal');
