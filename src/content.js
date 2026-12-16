@@ -89,6 +89,24 @@ export const projects = [
     ],
   },
   {
+    id: 'datrack',
+    featured: true,
+    title: 'DATRACK',
+    date: '2026-08',
+    type: 'Android app, v1.4.0',
+    role: 'Solo',
+    tagline: 'Tells you whether your prepaid mobile data will last until the promo expires, or how early it runs out.',
+    description:
+      'Pick a Smart, Globe, DITO, TM or GOMO preset and DATRACK measures your mobile data on the phone itself to forecast the runway: data to spare at expiry, or how early it runs out, with a plain note on how far to trust the estimate. Version 1.4 brings a radial dial, light and dark themes and three home-screen widgets, and a later UX pass puts reload and balance-update shortcuts on Home. No account, no backend and no SMS access.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager', 'Glance', 'DataStore'],
+    links: { source: 'https://github.com/yyytsaB/DATRACK' },
+    images: [
+      { src: '/assets/datrack-home.webp', alt: 'DATRACK home screen in light and dark themes, one forecast running out early and one lasting until expiry, beside the 7-day usage history' },
+      { src: '/assets/datrack-widgets.webp', alt: 'DATRACK widget gallery in dark and light themes with the 4×1 strip, 2×1 mini and 4×2 card, beside the usage alert settings' },
+      { src: '/assets/datrack-setup.webp', alt: 'DATRACK first-run usage access steps, the Add Promo sheet with carrier presets, and a saved promo' },
+    ],
+  },
+  {
     id: 'pinoycraft',
     featured: true,
     title: 'Pinoy Craft & Collection',
@@ -161,17 +179,6 @@ export const projects = [
     tagline: 'Stamps hundreds of names from a CSV or Excel sheet onto certificate templates, shrinking long names to fit and saving each as PDF and PNG.',
     stack: ['Python', 'Pillow', 'pandas', 'openpyxl'],
     links: { source: 'https://github.com/yyytsaB/bulk-certificate-generator' },
-    images: [],
-  },
-  {
-    id: 'datrack',
-    title: 'DATRACK',
-    date: '2026-08',
-    type: 'Android app, v1.4.0',
-    role: 'Solo',
-    tagline: 'Forecasts when your prepaid mobile data runs out. Version 1.4 adds a radial dial, light and dark themes and three home-screen widgets.',
-    stack: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager', 'Glance'],
-    links: { source: 'https://github.com/yyytsaB/DATRACK' },
     images: [],
   },
   {
