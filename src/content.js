@@ -22,6 +22,8 @@ export const links = {
    role           -> 'Solo' or a short team note
    links          -> any of: live, source. Leave one out to hide its button.
    note           -> optional small line shown when there are no public links
+   caseStudy      -> optional path to a case-study page (work/<id>/index.html,
+                     also listed in vite.config.js); adds a "Case study" button
    images         -> first one is the cover; 16:9 works best
    -------------------------------------------------------------------------- */
 export const projects = [
@@ -32,6 +34,7 @@ export const projects = [
     date: '2026-11',
     type: 'Web app',
     role: 'NASA Space Apps, team of 3',
+    caseStudy: '/work/ares/',
     tagline: 'A workout coach for astronauts on long missions, built for NASA Space Apps 2026.',
     description:
       'The webcam tracks your body with MediaPipe, counts reps, flags form faults and replays the bad ones on a skeleton. Everything runs in the browser and keeps working offline, and a flight-surgeon view exports progress as JSON or CSV.',
@@ -73,6 +76,7 @@ export const projects = [
     date: '2026-07',
     type: 'Web app',
     role: 'Solo',
+    caseStudy: '/work/mangamatch/',
     tagline: 'A manga tracker that recommends what to read next.',
     description:
       'Search real AniList data, shelve what you read and sort it with your own colour-coded categories. Gemini ranks five picks at a time, each a real AniList title with a reason it fits, and your own ratings steer it toward or away from titles. A “something different” mode digs up highly rated hidden gems. No account needed, and the whole library exports to JSON.',

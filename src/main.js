@@ -12,6 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   createIcons,
   ArrowDownRight,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Award,
@@ -64,7 +65,7 @@ const escapeHtml = (value = '') =>
 function renderIcons() {
   createIcons({
     icons: {
-      ArrowDownRight, ArrowUp, ArrowUpRight, Award, Copy, Download, FileText,
+      ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, Award, Copy, Download, FileText,
       House, Layers, List, Search, Send, Terminal, User, Waypoints, Wrench, X,
     },
   });
@@ -155,14 +156,20 @@ function renderWork() {
             </div>`
           : '';
 
+      // The case study, when there is one, is the primary action; outbound links step back to ghost
       const buttons = [];
+      let primary = !p.caseStudy;
+      if (p.caseStudy) {
+        buttons.push(`<a href="${p.caseStudy}" class="btn btn-solid magnetic">
+          Case study<span class="sr-only">: ${escapeHtml(p.title)}</span> <i data-lucide="arrow-right"></i></a>`);
+      }
       if (p.links.live) {
-        buttons.push(`<a href="${p.links.live}" target="_blank" rel="noopener" class="btn btn-solid magnetic">
+        buttons.push(`<a href="${p.links.live}" target="_blank" rel="noopener" class="btn ${primary ? 'btn-solid' : 'btn-ghost'} magnetic">
           Live site <i data-lucide="arrow-up-right"></i></a>`);
+        primary = false;
       }
       if (p.links.source) {
-        const style = p.links.live ? 'btn-ghost' : 'btn-solid';
-        buttons.push(`<a href="${p.links.source}" target="_blank" rel="noopener" class="btn ${style} magnetic">
+        buttons.push(`<a href="${p.links.source}" target="_blank" rel="noopener" class="btn ${primary ? 'btn-solid' : 'btn-ghost'} magnetic">
           Source code <i data-lucide="arrow-up-right"></i></a>`);
       }
       if (!buttons.length && p.note) {
