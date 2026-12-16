@@ -37,6 +37,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+// three.js is the largest download on the site (~130 kB gzipped) and only draws
+// the background and the system map. Without WebGL it can't run, so don't fetch it.
+const hasWebGL = (() => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+})();
+const saveData = Boolean(navigator.connection?.saveData);
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -360,22 +372,30 @@ function initLenis() {
 }
 
 function initBackground() {
-  // Three.js is large, so the dither loads after the page content is interactive
-  import('./dither.js').then(({ initDither }) => {
-    dither = initDither({
-    canvasId: 'globalDitherCanvas',
-    waveColor: [0.85, 0.85, 0.92],
-    disableAnimation: reduceMotion,
-    enableMouseInteraction: finePointer,
-    mouseRadius: 0.3,
-    colorNum: 9.6,
-    waveAmplitude: 0.05,
-    waveFrequency: 3.0,
-    waveSpeed: 0.05,
-    pixelSize: 2.0,
-    });
-    if (window.scrollY > window.innerHeight) dither?.setPaused(true);
-  });
+  // The dither is decoration: it waits for the load event so three.js doesn't compete with the
+  // portrait and fonts, and it is skipped without WebGL or when the visitor asked to save data
+  const start = () =>
+    import('./dither.js')
+      .then(({ initDither }) => {
+        dither = initDither({
+          canvasId: 'globalDitherCanvas',
+          waveColor: [0.85, 0.85, 0.92],
+          disableAnimation: reduceMotion,
+          enableMouseInteraction: finePointer,
+          mouseRadius: 0.3,
+          colorNum: 9.6,
+          waveAmplitude: 0.05,
+          waveFrequency: 3.0,
+          waveSpeed: 0.05,
+          pixelSize: 2.0,
+        });
+        if (window.scrollY > window.innerHeight) dither?.setPaused(true);
+      })
+      .catch(() => {});
+  if (hasWebGL && !saveData) {
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
 
   // The dither recedes once the hero is gone, and stops rendering while hidden
   gsap.to('#bgScrim', {
@@ -781,15 +801,19 @@ function initSystemMap() {
       })
       .catch(() => stage.classList.add('is-fallback'));
 
-  const io = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      load();
-    },
-    { rootMargin: '600px 0px' }
-  );
-  io.observe(stage);
+  if (hasWebGL) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        load();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(stage);
+  } else {
+    stage.classList.add('is-fallback');
+  }
 
   if (!reduceMotion) {
     gsap.from(['.system-readout', '.system-list li'], {
